@@ -1,0 +1,567 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesale Buyer Dashboard � Organic Produce Marketplace | Stackly</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./logo.webp" type="image/webp">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+
+  <!-- +----------------------------------------------+
+       �  DASHBOARD NAV � defined in <head> so it    �
+       �  is ALWAYS available before any click fires  �
+       +----------------------------------------------+ -->
+  <script>
+    function dbSwitchPage(id) {
+      /* hide all pages */
+      var pages = document.getElementsByClassName('db-page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+      /* deactivate all menu items */
+      var items = document.getElementsByClassName('db-menu-item');
+      for (var j = 0; j < items.length; j++) {
+        items[j].classList.remove('active');
+      }
+      /* show chosen page */
+      var target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        /* Instantly reveal all panels inside this page so they aren't hidden by IntersectionObserver's opacity:0 */
+        var reveals = target.querySelectorAll('.reveal');
+        for (var k = 0; k < reveals.length; k++) {
+          reveals[k].classList.add('visible');
+        }
+      }
+      /* activate matching menu item */
+      var chosen = document.querySelector('[data-target="' + id + '"]');
+      if (chosen) chosen.classList.add('active');
+      /* close sidebar */
+      var sb = document.getElementById('dbSidebar');
+      var ov = document.getElementById('sidebarOverlay');
+      if (sb) sb.classList.remove('open');
+      if (ov) ov.classList.remove('show');
+      /* update toggle button text if present */
+      var btn = document.getElementById('sidebarToggle');
+      if (btn) btn.textContent = '?';
+      
+      /* Scroll main area back to top so user starts at the top of the new page */
+      var mainArea = document.querySelector('.db-main');
+      if (mainArea) mainArea.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      
+      return false;
+    }
+  </script>
+
+  <style>
+    /* ── Section card ── */
+    .section-card { background:#fff; border-radius:16px; padding:20px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+    .product-card { background:#fff; border-radius:14px; padding:14px; border:1px solid #e2e8f0; }
+    .product-card img { width:100%; height:120px; object-fit:cover; border-radius:10px; margin-bottom:10px; }
+    .product-card h4 { font-family:'Nunito',sans-serif; font-weight:800; color:#1a2e1b; margin-bottom:4px; }
+    .product-card .price { font-weight:800; color:#2d7a36; }
+    .product-card .stock { font-size:0.78rem; color:#27ae60; font-weight:800; margin:6px 0; }
+    .btn-buy { background:#2d7a36; color:#fff; border:none; padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:800; font-family:'Nunito',sans-serif; display:inline-block; }
+    .btn-buy:hover { background:#255e2c; }
+    .bdg { padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; display:inline-block; }
+    .bdg-success { background:#dcfce7; color:#166534; }
+    .bdg-warning { background:#fef3c7; color:#92400e; }
+    .bdg-info { background:#dbeafe; color:#1e40af; }
+
+    .db-page { display: none !important; }
+    .db-page.active { display: block !important; }
+    .db-sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9997; }
+    .db-sidebar-overlay.show { display:block; }
+    
+    .db-mobile-trigger {
+      display:none; position:fixed; top:20px; left:20px; z-index:9999;
+      width:48px; height:48px; border-radius:10px;
+      background:#2d7a36; color:#fff; border:none; font-size:1.3rem;
+      box-shadow:0 4px 16px rgba(0,0,0,0.2);
+      align-items:center; justify-content:center;
+      cursor:pointer; transition:all 0.2s; padding:0; pointer-events:auto;
+    }
+    .db-mobile-trigger:hover { background:#255e2c; transform:scale(1.05); }
+    .db-mobile-trigger:active { transform:scale(0.95); }
+
+    .db-menu-item a {
+      display: flex; align-items: center; gap: 14px;
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      padding: 12px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 0.98rem;
+      transition: all 0.25s ease; cursor: pointer;
+      -webkit-tap-highlight-color: rgba(255,255,255,0.1);
+    }
+    .db-menu-item a:hover, .db-menu-item.active a { color:#fff; background:rgba(255,255,255,0.12); }
+    .db-menu-item.active a { border-left:4px solid #f5a623; }
+
+    @media (min-width: 769px) {
+      .db-mobile-trigger { display:none !important; }
+      .db-sidebar-overlay { display:none !important; }
+    }
+
+    @media (max-width: 768px) {
+      .db-mobile-trigger { display:flex !important; }
+      .db-sidebar {
+        position:fixed !important;
+        top:0 !important;
+        left:0 !important;
+        bottom:0 !important;
+        width:260px !important;
+        max-width:90vw !important;
+        height:100vh !important;
+        z-index:9998 !important;
+        transform:translateX(-100%) !important;
+        transition:transform 0.3s ease !important;
+        overflow-y:auto !important;
+        padding:20px 16px !important;
+      }
+      .db-sidebar.open { transform:translateX(0) !important; }
+      .db-main { margin-left:0 !important; padding:16px !important; padding-top:80px !important; }
+      .db-metrics-grid { grid-template-columns:1fr 1fr !important; gap:12px !important; }
+      .db-metric-card { padding:16px 12px !important; }
+      .db-metric-val { font-size:1.5rem !important; }
+      .db-row { grid-template-columns:1fr !important; gap:14px !important; }
+      .db-panel { padding:14px !important; }
+      .db-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      .db-table { min-width:600px; font-size:0.80rem; }
+      .db-greeting h2 { font-size:1.15rem !important; }
+      .db-greeting p { font-size:0.82rem !important; }
+      .db-logo { margin-bottom:24px !important; max-width: 100%; overflow: hidden; margin-left: auto; margin-right: 8px; }
+      .db-logo img { max-width: 100%; height: 32px !important; width: auto !important; }
+      .db-menu { gap:4px !important; }
+      .db-menu-item a { padding:10px 14px !important; font-size:0.92rem !important; }
+      .product-grid { grid-template-columns:1fr 1fr !important; }
+    }
+  </style>
+</head>
+<body class="page-contact">
+
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt="Logo" style="height:60px;width:auto;"></div>
+  </div>
+
+  <div class="dashboard-container">
+
+    <!-- -------------- MOBILE HAMBURGER BUTTON -------------- -->
+    <button class="db-mobile-trigger" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+    <div class="db-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- -------------- SIDEBAR -------------- -->
+    <aside class="db-sidebar" id="dbSidebar">
+      <a href="./dashboard-buyer.html" class="db-logo">
+        <img src="./logo1.webp" alt="Logo" style="height:40px;width:auto;object-fit:contain;">
+      </a>
+      <ul class="db-menu">
+        <li class="db-menu-item active" data-target="buyer-overview">
+          <a href="#">🛒  Overview</a>
+        </li>
+        <li class="db-menu-item" data-target="buyer-marketplace">
+          <a href="#">📦 Produce Market</a>
+        </li>
+        <li class="db-menu-item" data-target="buyer-orders">
+          <a href="#">📈 Active Orders</a>
+        </li>
+        <li class="db-menu-item" data-target="buyer-shipments">
+          <a href="#">🚚 Shipments</a>
+        </li>
+        <li class="db-menu-item" data-target="buyer-journal">
+          <a href="#">📰 Farm Journal</a>
+        </li>
+        <li class="db-menu-item" data-target="buyer-support">
+          <a href="#">📞 Support Help</a>
+        </li>
+        <li class="db-menu-item db-menu-logout">
+          <a href="./index.html" style="color:#fca5a5;">🔓 Log Out</a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- -------------- MAIN CONTENT -------------- -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-greeting">
+          <h2>Welcome Back, <span id="greetingName">Buyer</span></h2>
+          <p>Browse organic crops sourced directly from cooperative farmers.</p>
+        </div>
+        <div class="db-header-actions">
+          <div class="cart-badge-container" id="cartContainer" title="Open Cart" style="cursor:pointer;">
+            <button class="cart-icon-btn">🛒</button>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+          <div class="db-user-profile">
+            <img src="./images/photo-1507003211169-0a1dd7228f2d.webp" alt="Avatar" class="db-avatar">
+            <div style="color:var(--text-dark);">
+              <div id="profileName"  style="font-weight:700;font-size:0.95rem;"></div>
+              <div id="profileEmail" style="font-size:0.8rem;opacity:0.85;"></div>
+              <div id="roleLabel"    style="font-size:0.75rem;opacity:0.7;">Wholesale Buyer</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ---- PAGE: Overview ---- -->
+      <section class="db-page active" id="buyer-overview">
+        <div class="db-metrics-grid" style="padding:0;margin-bottom:24px;">
+          <div class="db-metric-card glass-card reveal">
+            <div class="db-metric-header"><span>Orders This Month</span><span>🛒</span></div>
+            <div class="db-metric-val">18</div>
+            <div class="db-metric-sub">+4 from last month</div>
+          </div>
+          <div class="db-metric-card glass-card reveal" style="transition-delay:0.1s;">
+            <div class="db-metric-header"><span>Total Spend</span><span>💰</span></div>
+            <div class="db-metric-val">$24,500</div>
+            <div class="db-metric-sub">Season 2 to date</div>
+          </div>
+          <div class="db-metric-card glass-card reveal" style="transition-delay:0.2s;">
+            <div class="db-metric-header"><span>Pending Deliveries</span><span>🚚</span></div>
+            <div class="db-metric-val">3</div>
+            <div class="db-metric-sub">ETA within 48 hours</div>
+          </div>
+          <div class="db-metric-card glass-card reveal" style="transition-delay:0.3s;">
+            <div class="db-metric-header"><span>Credit Balance</span><span>🏦</span></div>
+            <div class="db-metric-val">$1,800</div>
+            <div class="db-metric-sub">Next billing: July 1</div>
+          </div>
+        </div>
+
+        <div class="db-row">
+          <div class="db-panel glass-card reveal">
+            <h3 class="db-panel-title">📦 Top Produce Deals</h3>
+            <div class="product-grid" style="margin-top:12px;">
+              <div class="product-card">
+                <img src="./images/photo-1574323347407-f5e1ad6d020b.webp" alt="Wheat">
+                <h4>Amber Durum Wheat</h4>
+                <div class="price">$380 <span style="font-size:0.75rem;color:#718096;">/ Ton</span></div>
+                <div class="stock">? In Stock</div>
+                <a href="./error.html" class="btn-buy buy-btn" style="padding:6px 12px;font-size:0.8rem;">Buy Now</a>
+              </div>
+              <div class="product-card">
+                <img src="./images/photo-1416879595882-3373a0480b5b.webp" alt="Rice">
+                <h4>Basmati Rice</h4>
+                <div class="price">$620 <span style="font-size:0.75rem;color:#718096;">/ Ton</span></div>
+                <div class="stock">? In Stock</div>
+                <a href="./error.html" class="btn-buy buy-btn" style="padding:6px 12px;font-size:0.8rem;">Buy Now</a>
+              </div>
+              <div class="product-card">
+                <img src="./images/photo-1595974482597-4b8da8879bc5.webp" alt="Cardamom">
+                <h4>Organic Cardamom</h4>
+                <div class="price">$1,250 <span style="font-size:0.75rem;color:#718096;">/ Ton</span></div>
+                <div class="stock" style="color:#e67e22;">? Low Stock</div>
+                <a href="./error.html" class="btn-buy buy-btn" style="padding:6px 12px;font-size:0.8rem;">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-panel glass-card reveal" style="transition-delay:0.15s;">
+            <h3 class="db-panel-title">🚚 Recent Shipments</h3>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+              <div class="section-card" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><b>SH-9922</b>  Cardamom</div><span class="bdg bdg-info">In Transit</span>
+                </div>
+                <div style="font-size:0.8rem;color:#718096;margin-top:6px;">Expected: June 08, 06:00 PM</div>
+              </div>
+              <div class="section-card" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><b>SH-9918</b>  Basmati Rice</div><span class="bdg bdg-success">Delivered</span>
+                </div>
+                <div style="font-size:0.8rem;color:#718096;margin-top:6px;">Delivered: June 06, 02:15 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- PAGE: Marketplace ---- -->
+      <section class="db-page" id="buyer-marketplace">
+        <div class="db-panel glass-card reveal">
+          <h3 class="db-panel-title">🛒 Full Produce Market</h3>
+          <p>Browse all available organic crops and place bulk orders directly from farmers.</p>
+          <div class="product-grid" style="margin-top:16px;">
+            <div class="product-card">
+              <img src="./images/photo-1574323347407-f5e1ad6d020b.webp" alt="Wheat">
+              <h4>Amber Durum Wheat</h4><div class="price">$380 / Ton</div>
+              <div class="stock">? In Stock</div>
+              <a href="./error.html" class="btn-buy buy-btn">Buy Now</a>
+            </div>
+            <div class="product-card">
+              <img src="./images/photo-1416879595882-3373a0480b5b.webp" alt="Rice">
+              <h4>Basmati Rice</h4><div class="price">$620 / Ton</div>
+              <div class="stock">? In Stock</div>
+              <a href="./error.html" class="btn-buy buy-btn">Buy Now</a>
+            </div>
+            <div class="product-card">
+              <img src="./images/photo-1595974482597-4b8da8879bc5.webp" alt="Cardamom">
+              <h4>Organic Cardamom</h4><div class="price">$1,250 / Ton</div>
+              <div class="stock" style="color:#e67e22;">? Low Stock</div>
+              <a href="./error.html" class="btn-buy buy-btn">Buy Now</a>
+            </div>
+            <div class="product-card">
+              <img src="./images/photo-1595974482597-4b8da8879bc5.webp" alt="Turmeric">
+              <h4>Organic Turmeric</h4><div class="price">$420 / Ton</div>
+              <div class="stock"> In Stock</div>
+              <a href="./error.html" class="btn-buy buy-btn">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- PAGE: Orders ---- -->
+      <section class="db-page" id="buyer-orders">
+        <div class="db-panel glass-card reveal">
+          <h3 class="db-panel-title">📈 Active Purchase Orders</h3>
+          <p>Track all your confirmed and pending orders from farmers.</p>
+          <div class="db-table-wrap" style="margin-top:16px;">
+            <table class="db-table">
+              <thead><tr><th>Order ID</th><th>Crop</th><th>Qty</th><th>Status</th><th>Delivery</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><b>ORD-7721</b></td><td>Basmati Rice</td><td>8 T</td><td><span class="bdg bdg-success">Confirmed</span></td><td>June 12</td><td><a href="./error.html" class="btn-buy" style="padding:5px 10px;font-size:0.75rem;">Track</a></td></tr>
+                <tr><td><b>ORD-7734</b></td><td>Durum Wheat</td><td>15 T</td><td><span class="bdg bdg-warning">Pending</span></td><td>June 15</td><td><a href="./error.html" class="btn-buy" style="padding:5px 10px;font-size:0.75rem;">Track</a></td></tr>
+                <tr><td><b>ORD-7740</b></td><td>Cardamom</td><td>0.5 T</td><td><span class="bdg bdg-info">Packed</span></td><td>June 10</td><td><a href="./error.html" class="btn-buy" style="padding:5px 10px;font-size:0.75rem;">Track</a></td></tr>
+                <tr><td><b>ORD-7751</b></td><td>Turmeric</td><td>3 T</td><td><span class="bdg bdg-success">Confirmed</span></td><td>June 18</td><td><a href="./error.html" class="btn-buy" style="padding:5px 10px;font-size:0.75rem;">Track</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- PAGE: Shipments ---- -->
+      <section class="db-page" id="buyer-shipments">
+        <div class="db-panel glass-card reveal">
+          <h3 class="db-panel-title">🚚 Shipment Tracker</h3>
+          <p>Live tracking for all your active and past shipments.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
+            <div class="section-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><b>SH-9922</b> � Organic Cardamom</div><span class="bdg bdg-info">In Transit</span></div>
+              <div style="font-size:0.8rem;color:#718096;margin-top:6px;">GPS: 12.97�N 77.59�E � Est. arrival: June 08, 06:00 PM</div>
+            </div>
+            <div class="section-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><b>SH-9918</b> � Basmati Rice</div><span class="bdg bdg-success">Delivered</span></div>
+              <div style="font-size:0.8rem;color:#718096;margin-top:6px;">Delivered June 06, 02:15 PM � Mumbai Hub</div>
+            </div>
+            <div class="section-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><b>SH-9930</b> � Amber Durum Wheat</div><span class="bdg bdg-warning">Processing</span></div>
+              <div style="font-size:0.8rem;color:#718096;margin-top:6px;">Awaiting pickup from FLD-02. Scheduled: June 10.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- PAGE: Journal ---- -->
+      <section class="db-page" id="buyer-journal">
+        <div class="db-panel glass-card reveal">
+          <h3 class="db-panel-title"> 📝 Farm Journal &amp; Market Insights</h3>
+          <p>Stay updated with farming best practices, weather alerts, and commodity prices.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+            <div class="section-card"><b>🌦 Weather:</b> Heavy rains expected in South Karnataka next week.</div>
+            <div class="section-card"><b>📈 Price Alert:</b> Organic wheat up 3.8% good time to place bulk orders.</div>
+            <div class="section-card"><b>📚 Training:</b> BuyerFarmer meet scheduled June 15 at Bangalore center.</div>
+            <div class="section-card"><b>🌱 New Crop:</b> Organic Red Millet available from FLD-12.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- PAGE: Support ---- -->
+      <section class="db-page" id="buyer-support">
+        <div class="db-panel glass-card reveal">
+          <h3 class="db-panel-title">❓ Support Help Center</h3>
+          <p>Get help with orders, payments, delivery tracking, and account issues.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+            <div class="section-card"><b>❓ Call:</b> +91 98765 43210 (MonSat, 6am7pm)</div>
+            <div class="section-card"><b>❓ Email:</b> support@agroverde.farm</div>
+            <div class="section-card"><b>❓ Live Chat:</b> 9am7pm IST. Avg response ~3 mins.</div>
+            <div class="section-card"><b>❓ Office:</b> Green Valley Farm, Mysore Road, Karnataka 560026</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function dbSwitchPage(id) {
+      var pages;
+      try { pages = document.querySelectorAll('.db-page'); } catch (e) { pages = []; }
+      pages.forEach(function(p){ p.classList.remove('active'); });
+      var items;
+      try { items = document.querySelectorAll('.db-menu-item'); } catch (e) { items = []; }
+      items.forEach(function(it){ it.classList.remove('active'); });
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      var activeItem = document.querySelector('.db-menu-item[data-target="' + id + '"]');
+      if (activeItem) activeItem.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return false;
+    }
+    (function() {
+      var menuEl = document.querySelector('.db-menu');
+      if (!menuEl) return;
+      menuEl.addEventListener('click', function(e) {
+        var item = e.target.closest('.db-menu-item');
+        if (!item) return;
+        var logoutItem = item.classList.contains('db-menu-logout');
+        if (logoutItem) { window.location.href = './index.html'; return; }
+        var targetId = item.getAttribute('data-target');
+        if (targetId) { e.preventDefault(); dbSwitchPage(targetId); }
+      });
+    })();
+    var __u = JSON.parse(sessionStorage.getItem('stacklyUser') || 'null') || { email: '', role: 'buyer' };
+    if (!__u.email) __u.email = '';
+    if (__u.email) {
+      var uName = __u.email.split('@')[0];
+      document.getElementById('profileName').textContent = uName;
+      document.getElementById('profileEmail').textContent = __u.email;
+      var gEl = document.getElementById('greetingName');
+      if (gEl) gEl.textContent = uName;
+    } else {
+      document.getElementById('profileEmail').textContent = 'Not signed in';
+    }
+    var roleEl = document.getElementById('roleLabel');
+    if (roleEl) roleEl.textContent = (__u.role === 'farmer') ? 'Farmer' : 'Wholesale Buyer';
+
+    var cartCount = 0;
+    var cartBadge = document.getElementById('cartCount');
+    document.querySelectorAll('.buy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        cartCount++;
+        if (cartBadge) cartBadge.textContent = cartCount;
+        var orig = this.textContent;
+        this.textContent = 'Added \u2713';
+        this.style.background = '#27ae60';
+        var self = this;
+        setTimeout(function() { self.textContent = orig; self.style.background = ''; }, 1500);
+      });
+    });
+    var cartEl = document.getElementById('cartContainer');
+    if (cartEl) cartEl.addEventListener('click', function(e) {
+      e.stopPropagation();
+      alert('Cart: ' + cartCount + ' tons of organic crops added.');
+    });
+  </script>
+  <script src="./app.js"></script>
+  <script>
+    // Ensure DOM is ready before setting up event listeners
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupMenuHandlers);
+    } else {
+      setupMenuHandlers();
+    }
+    
+    function setupMenuHandlers() {
+      // Mobile menu toggle
+      function dbToggleSidebar() {
+        const sidebar = document.getElementById('dbSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('show');
+      }
+      function dbCloseSidebar() {
+        const sidebar = document.getElementById('dbSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('show');
+      }
+      
+      // Hamburger button - with better DOM waiting
+      const toggleBtn = document.getElementById('sidebarToggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dbToggleSidebar();
+        });
+      } else {
+        console.warn('Hamburger button not found');
+      }
+      
+      // Overlay click to close
+      const overlay = document.getElementById('sidebarOverlay');
+      if (overlay) {
+        overlay.addEventListener('click', dbCloseSidebar);
+      }
+      
+      // Close menu when clicking a menu item
+      const menuItems = document.querySelectorAll('.db-menu-item a');
+      menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+          if (!this.closest('.db-menu-logout')) {
+            dbCloseSidebar();
+          }
+        });
+      });
+    }
+
+    function dbSwitchPage(id) {
+      var pages = document.getElementsByClassName('db-page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+      var items = document.getElementsByClassName('db-menu-item');
+      for (var j = 0; j < items.length; j++) {
+        items[j].classList.remove('active');
+      }
+      var target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        var reveals = target.querySelectorAll('.reveal');
+        for (var k = 0; k < reveals.length; k++) {
+          reveals[k].classList.add('visible');
+        }
+      }
+      var chosen = document.querySelector('[data-target="' + id + '"]');
+      if (chosen) chosen.classList.add('active');
+      dbCloseSidebar();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return false;
+    }
+    
+    var __u = JSON.parse(sessionStorage.getItem('stacklyUser') || 'null') || { email: '', role: 'buyer' };
+    if (!__u.email) {
+      window.location.href = './login.html';
+    } else {
+      if (!__u.email) __u.email = '';
+      if (__u.email) {
+        var uName = __u.email.split('@')[0];
+        document.getElementById('profileName').textContent = uName;
+        document.getElementById('profileEmail').textContent = __u.email;
+        var gEl = document.getElementById('greetingName');
+        if (gEl) gEl.textContent = uName;
+      } else {
+        document.getElementById('profileEmail').textContent = 'Not signed in';
+      }
+      var roleEl = document.getElementById('roleLabel');
+      if (roleEl) roleEl.textContent = (__u.role === 'farmer') ? 'Farmer' : 'Wholesale Buyer';
+    }
+    var cartCount = 0;
+    var cartBadge = document.getElementById('cartCount');
+    document.querySelectorAll('.buy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        cartCount++;
+        if (cartBadge) cartBadge.textContent = cartCount;
+        var orig = this.textContent;
+        this.textContent = 'Added ?';
+        this.style.background = '#27ae60';
+        var self = this;
+        setTimeout(function() { self.textContent = orig; self.style.background = ''; }, 1500);
+      });
+    });
+    var cartEl = document.getElementById('cartContainer');
+    if (cartEl) cartEl.addEventListener('click', function(e) {
+      e.stopPropagation();
+      alert('Cart: ' + cartCount + ' tons of organic crops added.');
+    });
+  </script>
+</body>
+</html>
+
+
+
+

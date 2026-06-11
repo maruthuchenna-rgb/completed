@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Our Story, Values & Organic History | Stackly</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Preload AgroVerde Logo -->
+  <link rel="preload" as="image" href="./logo1.webp" type="image/webp">
+</head>
+<body class="page-about">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;"></div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="./index.html" class="nav-logo">     <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">   </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html" class="active">About</a></li>
+      <li><a href="./services.html">Services</a></li>
+      <li><a href="./features.html">Features</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./login.html" class="nav-btn">Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./index.html">🏠 Home</a>
+    <a href="./about.html" class="active">🌱 About Us</a>
+    <a href="./services.html">🌾 Services</a>
+    <a href="./features.html">⭐ Features</a>
+    <a href="./blog.html">📰 Blog Articles</a>
+    <a href="./contact.html">📞 Contact Us</a>
+    <a href="./login.html" style="color:var(--gold);font-weight:800;margin-top:8px;">🔐 Login</a>
+  </div>
+
+  <!-- BANNER -->
+  <header class="page-banner">
+    <div class="banner-content">
+      <span class="banner-badge">Our Story</span>
+      <h1 class="banner-title">Rooted in <span>Tradition</span>,<br>Driven by Innovation</h1>
+      <p class="banner-desc">From a small 10-acre family farm in 1998 to a leading voice in sustainable, technology-adapted organic agriculture.</p>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main>
+    <!-- ABOUT INTEL SECTION -->
+    <section class="intel-section reveal">
+      <div class="section-wrapper">
+        <div class="intel-grid">
+          
+          <!-- Left side: Image and Cards -->
+          <div class="intel-left">
+            <div class="intel-img-wrap">
+              <img src="./images/photo-1605001011156-cbf0b0f67a51.webp" alt="Farmer picking fresh organic strawberries in greenhouse">
+            </div>
+            <div class="intel-cards">
+              <div class="intel-card" onclick="window.location.href='./services.html'">
+                <div class="intel-card-check">✓</div>
+                <div class="intel-card-text">Drone Irrigation</div>
+              </div>
+              <div class="intel-card" onclick="window.location.href='./features.html'">
+                <div class="intel-card-check">✓</div>
+                <div class="intel-card-text">AI Crop Monitoring</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right side: Text details -->
+          <div class="intel-right">
+            <div class="intel-badge">
+              <span>🌿</span> Agriculture Intelligence
+            </div>
+            <h2 class="intel-title">Solutions Built to Enhance Agricultural Efficiency</h2>
+            <p class="intel-desc">We promote eco-friendly agricultural practices that protect Natural resources, enhance soil health,</p>
+            
+            <ul class="intel-list">
+              <li>
+                <div class="intel-list-check">✓</div>
+                <span>Equipment and Resource Management</span>
+              </li>
+              <li>
+                <div class="intel-list-check">✓</div>
+                <span>Expert Guidance and Support</span>
+              </li>
+            </ul>
+
+            <div class="intel-right-footer">
+              <a href="./404.html" class="btn-primary">🌿 Connect with Us</a>
+              <div class="intel-percent-circle">43%</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section id="values" style="padding: 60px 0;">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Our Pillars</div>
+          <h2 class="section-title">The Values That <span>Guide Us</span></h2>
+          <p class="section-desc">Every seed we plant, every system we code, and every distribution cycle we run is driven by four core principles.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card glass-card reveal" style="transition-delay: 0.1s">
+            <span class="fc-icon">🌍</span>
+            <div class="fc-title">100% Sustainability</div>
+            <p class="fc-text">Protecting local biodiversity through crop rotation, smart composting, and solar infrastructure.</p>
+          </div>
+          <div class="feature-card glass-card reveal" style="transition-delay: 0.2s">
+            <span class="fc-icon">🤝</span>
+            <div class="fc-title">Community First</div>
+            <p class="fc-text">Fostering strong economic ties by paying fair wages and training smallholder family farms.</p>
+          </div>
+          <div class="feature-card glass-card reveal" style="transition-delay: 0.3s">
+            <span class="fc-icon">🛡️</span>
+            <div class="fc-title">Absolute Integrity</div>
+            <p class="fc-text">Providing full traceability from field coordinates to consumer retail packaging.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section id="history" style="padding: 80px 0 110px;">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Our Journey</div>
+          <h2 class="section-title">Milestones of <span>Growth</span></h2>
+          <p class="section-desc">A look back at how we evolved from a small plot of wheat to a state-of-the-art agricultural cooperative.</p>
+        </div>
+
+        <div class="timeline-wrap" id="timelineWrap">
+
+          <!-- 1998 -->
+          <div class="tl-item">
+            <div class="tl-card">
+              <div class="tl-img">
+                <img src="./images/photo-1574323347407-f5e1ad6d020b.webp" alt="Golden wheat fields in 1998" loading="lazy">
+              </div>
+              <div class="tl-icon">🌱</div>
+              <span class="tl-year">1998</span>
+              <div class="tl-title">The First Seed</div>
+              <p class="tl-desc">AgroVerde begins with 10 acres of heirloom grain farming in the fertile plains of Karnataka, focusing strictly on crop rotation and cow manure fertilizers.</p>
+            </div>
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-connector"></div>
+          </div>
+
+          <!-- 2005 -->
+          <div class="tl-item">
+            <div class="tl-card">
+              <div class="tl-img">
+                <img src="./images/photo-1495107334309-fcf20504a5ab.webp" alt="Farmers working together in the field" loading="lazy">
+              </div>
+              <div class="tl-icon">🤝</div>
+              <span class="tl-year">2005</span>
+              <div class="tl-title">Expanding the Family</div>
+              <p class="tl-desc">Over 50 local farmers join the cooperative. We introduce direct-to-market delivery networks, cutting out middlemen to improve rural farmer incomes.</p>
+            </div>
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-connector"></div>
+          </div>
+
+          <!-- 2012 -->
+          <div class="tl-item">
+            <div class="tl-card">
+              <div class="tl-img">
+                <img src="./images/photo-1416879595882-3373a0480b5b.webp" alt="Fresh organic vegetables ready for certification" loading="lazy">
+              </div>
+              <div class="tl-icon">🛡️</div>
+              <span class="tl-year">2012</span>
+              <div class="tl-title">Organic Certification</div>
+              <p class="tl-desc">AgroVerde achieves formal organic validation from international and USDA agencies, opening pathways for exporting clean spices and tea seeds abroad.</p>
+            </div>
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-connector"></div>
+          </div>
+
+          <!-- 2018 -->
+          <div class="tl-item">
+            <div class="tl-card">
+              <div class="tl-img">
+                <img src="./images/photo-1586771107445-d3ca888129ff.webp" alt="Smart drip irrigation technology system" loading="lazy">
+              </div>
+              <div class="tl-icon">🚁</div>
+              <span class="tl-year">2018</span>
+              <div class="tl-title">Introducing Smart Ag Tech</div>
+              <p class="tl-desc">We implement smart soil sensors and drip irrigation software, achieving a record-breaking 78% reduction in water usage across our farming zones.</p>
+            </div>
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-connector"></div>
+          </div>
+
+          <!-- 2024 -->
+          <div class="tl-item">
+            <div class="tl-card">
+              <div class="tl-img">
+                <img src="./images/photo-1500382017468-9049fed747ef.webp" alt="Aerial view of award-winning AgroVerde farm at sunset" loading="lazy">
+              </div>
+              <div class="tl-icon">🏆</div>
+              <span class="tl-year">2024</span>
+              <div class="tl-title">Cooperative Excellence Award</div>
+              <p class="tl-desc">Honored with the "Sustainable Cooperative of the Decade" award for providing digital dashboards and crop scanning services to 300+ small farms.</p>
+            </div>
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-connector"></div>
+          </div>
+
+          <!-- 2026 -->
+          <div class="tl-item">
+            <div class="tl-card">
+              <div class="tl-img">
+                <img src="./images/photo-1625246333195-78d9c38ad449.webp" alt="Drone monitoring crops across modern AgroVerde farm" loading="lazy">
+              </div>
+              <div class="tl-icon">🌍</div>
+              <span class="tl-year">2026</span>
+              <div class="tl-title">AgroVerde Today</div>
+              <p class="tl-desc">Expanding our solar cold storage logistics network and drone-led predictive crop mapping across six agricultural micro-climates.</p>
+            </div>
+            <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+            <div class="tl-connector"></div>
+          </div>
+
+        </div><!-- /timeline-wrap -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="section-wrapper">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" style="text-decoration:none; display:inline-block; margin-bottom:16px;">
+            <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">
+          </a>
+          <p>Cultivating a sustainable future through responsible farming, innovative technology, and deep respect for the land and the communities we serve.</p>
+          <div class="footer-social">
+            <a href="./404.html" class="social-link" title="Facebook">𝑓</a>
+            <a href="./404.html" class="social-link" title="Twitter">𝕏</a>
+            <a href="./404.html" class="social-link" title="Instagram">📷</a>
+            <a href="./404.html" class="social-link" title="YouTube">▶</a>
+            <a href="./404.html" class="social-link" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./features.html">Features</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="./services.html">Crop Cultivation</a></li>
+            <li><a href="./services.html">Livestock Care</a></li>
+            <li><a href="./services.html">Soil Analysis</a></li>
+            <li><a href="./services.html">Drone Monitoring</a></li>
+            <li><a href="./services.html">Distribution</a></li>
+            <li><a href="./services.html">Farmer Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <div class="newsletter-box">
+            <p>Subscribe for farming tips, seasonal updates, and organic living insights delivered monthly.</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" aria-label="Newsletter email" required>
+              <button>✉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Stackly. All rights reserved. Made with 🌿 for a greener planet.</p>
+        <div class="footer-bottom-links">
+          <a href="./404.html">Privacy Policy</a>
+          <a href="./404.html">Terms of Use</a>
+          <a href="./404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
+

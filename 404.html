@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 – Page Not Found | AgroVerde</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    /* ── Page Background ── */
+    body {
+      background:
+        linear-gradient(135deg, rgba(10, 30, 12, 0.88) 0%, rgba(26, 74, 31, 0.75) 60%, rgba(10, 20, 10, 0.92) 100%),
+        url('./images/photo-1500382017468-9049fed747ef.webp') center/cover no-repeat fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Floating Orbs ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 500px; height: 500px; background: #2d7a36; top: -120px; left: -120px; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: #f5a623; bottom: -100px; right: -100px; animation-delay: 2s; }
+    .orb-3 { width: 300px; height: 300px; background: #1a4a1f; top: 40%; left: 60%; animation-delay: 4s; }
+    @keyframes orbFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 30px) scale(1.08); }
+    }
+
+    /* ── 404 Wrapper ── */
+    .error-wrapper {
+      text-align: center;
+      padding: 20px 24px;
+      position: relative;
+      z-index: 10;
+      max-width: 700px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ── Giant 404 Number ── */
+    .error-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 18vw, 12rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: #4ade80;
+      position: relative;
+      display: block;
+      animation: numberPulse 3s ease-in-out infinite;
+      text-shadow: 
+        0 0 20px rgba(74, 222, 128, 0.8),
+        0 0 40px rgba(245, 166, 35, 0.6),
+        0 4px 20px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(74, 222, 128, 0.4);
+      margin: 0;
+      padding: 0;
+      z-index: 20;
+    }
+    @keyframes numberPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 40px rgba(74, 222, 128, 0.35)); }
+      50%       { transform: scale(1.02); filter: drop-shadow(0 0 60px rgba(245, 166, 35, 0.5)); }
+    }
+
+    /* ── Leaf Icons Floating Around 404 ── */
+    .leaf-float {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.25;
+      pointer-events: none;
+      animation: leafDrift linear infinite;
+    }
+    @keyframes leafDrift {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.25; }
+      90%  { opacity: 0.2; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── Main Card ── */
+    .error-card.reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .error-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 32px 28px 28px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+      margin-top: 0;
+      width: 100%;
+    }
+
+    /* ── Emoji Icon ── */
+    .error-icon {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 12px;
+      animation: iconBounce 2.5s ease-in-out infinite;
+    }
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    /* ── Heading ── */
+    .error-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .error-title span {
+      background: linear-gradient(90deg, #4ade80, #f5a623);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Description ── */
+    .error-desc {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Reason Badge ── */
+    .error-reason-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 166, 35, 0.15);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      color: #f5a623;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── Action Buttons ── */
+    .error-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .err-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #2d7a36, #1a4a1f);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: 0 8px 28px rgba(26, 74, 31, 0.45);
+    }
+    .err-btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(26, 74, 31, 0.55);
+    }
+    .err-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+    .err-btn-outline:hover {
+      border-color: #4ade80;
+      color: #4ade80;
+      transform: translateY(-3px);
+      background: rgba(74, 222, 128, 0.08);
+    }
+
+    /* ── Quick Links Row ── */
+    .error-links-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .error-quick-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .error-quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 10px;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: all 0.22s ease;
+    }
+    .error-quick-link:hover {
+      background: rgba(74, 222, 128, 0.15);
+      border-color: #4ade80;
+      color: #4ade80;
+      transform: translateY(-2px);
+    }
+
+    /* ── Back Link Top ── */
+    .back-home-top {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.8);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 10px 18px;
+      border-radius: 50px;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .back-home-top:hover {
+      background: rgba(255,255,255,0.15);
+      color: #4ade80;
+      transform: translateX(-4px);
+    }
+
+    /* ── Countdown Timer ── */
+    .auto-redirect {
+      margin-top: 28px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .auto-redirect span {
+      color: #f5a623;
+      font-weight: 800;
+    }
+
+    /* ── Progress Bar ── */
+    .redirect-progress {
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .redirect-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #4ade80, #f5a623);
+      border-radius: 3px;
+      transform-origin: left;
+      animation: progressShrink 15s linear forwards;
+    }
+    @keyframes progressShrink {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
+  </style>
+</head>
+<body class="page-404">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;"></div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- Floating Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Floating Leaf elements -->
+  <span class="leaf-float" style="left:8%;  animation-duration:9s;  animation-delay:0s;">🌿</span>
+  <span class="leaf-float" style="left:22%; animation-duration:12s; animation-delay:2s;">🍃</span>
+  <span class="leaf-float" style="left:40%; animation-duration:7s;  animation-delay:1s;">🌾</span>
+  <span class="leaf-float" style="left:58%; animation-duration:11s; animation-delay:3s;">🌿</span>
+  <span class="leaf-float" style="left:74%; animation-duration:8s;  animation-delay:0.5s;">🍃</span>
+  <span class="leaf-float" style="left:90%; animation-duration:13s; animation-delay:4s;">🌱</span>
+
+  <!-- Back to Home Top -->
+  <a href="./index.html" class="back-home-top">← Back to Home</a>
+
+  <!-- MAIN ERROR CONTENT -->
+  <div class="error-wrapper">
+    <!-- Giant 404 Number -->
+    <div class="error-number">404</div>
+
+    <!-- Card -->
+    <div class="error-card reveal">
+      <span class="error-icon">🌾</span>
+
+      <div class="error-reason-badge">
+        🚧 Feature Coming Soon
+      </div>
+
+      <h1 class="error-title">
+        This Page Is Still <span>Growing</span>
+      </h1>
+
+      <p class="error-desc">
+        The page you're looking for hasn't been harvested yet! This feature is currently under development — our agronomists are working on it. Head back to familiar grounds while we cultivate this section.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="error-actions">
+        <a href="./index.html" class="err-btn-primary">🏠 Go Home</a>
+        <a href="./login.html" class="err-btn-outline">🔐 Back to Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

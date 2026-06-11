@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Farming Services – Crop, Soil & Livestock Management | AgroVerde</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Preload AgroVerde Logo -->
+  <link rel="preload" as="image" href="./logo1.webp" type="image/webp">
+</head>
+<body class="page-services">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;"></div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="./index.html" class="nav-logo">     <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">   </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./services.html" class="active">Services</a></li>
+      <li><a href="./features.html">Features</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./login.html" class="nav-btn">Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./index.html">🏠 Home</a>
+    <a href="./about.html">🌱 About Us</a>
+    <a href="./services.html" class="active">🌾 Services</a>
+    <a href="./features.html">⭐ Features</a>
+    <a href="./blog.html">📰 Blog Articles</a>
+    <a href="./contact.html">📞 Contact Us</a>
+    <a href="./login.html" style="color:var(--gold);font-weight:800;margin-top:8px;">🔐 Login</a>
+  </div>
+
+  <!-- BANNER -->
+  <header class="page-banner">
+    <div class="banner-content">
+      <span class="banner-badge">Our Expertise</span>
+      <h1 class="banner-title">Innovative <span>Farming Solutions</span></h1>
+      <p class="banner-desc">End-to-end agricultural services designed to optimize yields, sustain soil chemistry, and streamline supply chains.</p>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main>
+    <!-- SERVICES SECTION -->
+    <section id="services" style="padding-top: 40px;">
+      <div class="section-wrapper">
+        <div class="services-grid">
+          
+          <div class="service-item glass-card reveal" style="transition-delay:0.1s">
+            <div class="si-icon">🌾</div>
+            <div class="si-body">
+              <h3 class="si-title">Crop Cultivation & Harvesting</h3>
+              <p class="si-text">We manage seasonal crop rotations, soil seeding, and precision mechanical harvesting. Our agronomists tailor planting charts according to local micro-climate conditions to maximize metric crop density.</p>
+              <button class="btn-outline si-link explore-btn" data-service="Crop Cultivation" style="border:none;background:none;padding:0;box-shadow:none;">Explore Details</button>
+            </div>
+          </div>
+
+          <div class="service-item glass-card reveal" style="transition-delay:0.2s">
+            <div class="si-icon">🐄</div>
+            <div class="si-body">
+              <h3 class="si-title">Livestock Management</h3>
+              <p class="si-text">Ethical cattle and dairy husbandry supported by veterinary monitoring. We set up pasture layouts, feed mixing plans, and electronic ear tag identifiers to trace and optimize livestock health profiles.</p>
+              <button class="btn-outline si-link explore-btn" data-service="Livestock Management" style="border:none;background:none;padding:0;box-shadow:none;">Explore Details</button>
+            </div>
+          </div>
+
+          <div class="service-item glass-card reveal" style="transition-delay:0.3s">
+            <div class="si-icon">🧪</div>
+            <div class="si-body">
+              <h3 class="si-title">Soil Analysis & Treatment</h3>
+              <p class="si-text">Lab-grade soil cores analysed for nitrogen, phosphorus, potassium, organic carbon, and pH. We prescribe zero-chemical fertilizer plans, green compost amendments, and mineral enrichments.</p>
+              <button class="btn-outline si-link explore-btn" data-service="Soil Analysis" style="border:none;background:none;padding:0;box-shadow:none;">Explore Details</button>
+            </div>
+          </div>
+
+          <div class="service-item glass-card reveal" style="transition-delay:0.4s">
+            <div class="si-icon">📦</div>
+            <div class="si-body">
+              <h3 class="si-title">Produce Distribution</h3>
+              <p class="si-text">Direct cold-chain logistics from cooperative warehouses to local supermarkets and export hubs. We pack grains and spices with eco-friendly breathable liners to preserve harvest freshness.</p>
+              <button class="btn-outline si-link explore-btn" data-service="Produce Distribution" style="border:none;background:none;padding:0;box-shadow:none;">Explore Details</button>
+            </div>
+          </div>
+
+          <div class="service-item glass-card reveal" style="transition-delay:0.5s">
+            <div class="si-icon">🚁</div>
+            <div class="si-body">
+              <h3 class="si-title">Drone Crop Monitoring</h3>
+              <p class="si-text">High-altitude multispectral scanners map farm coordinates in real-time. Detect early pest activity, water stress zones, and localized crop diseases before they impact overall seasonal yields.</p>
+              <button class="btn-outline si-link explore-btn" data-service="Drone Monitoring" style="border:none;background:none;padding:0;box-shadow:none;">Explore Details</button>
+            </div>
+          </div>
+
+          <div class="service-item glass-card reveal" style="transition-delay:0.6s">
+            <div class="si-icon">🎓</div>
+            <div class="si-body">
+              <h3 class="si-title">Farmer Training Programs</h3>
+              <p class="si-text">Hands-on tutorials for small farm owners covering organic certifications, drip irrigation programming, pesticide-free weed removal, and basic agribusiness micro-financing layouts.</p>
+              <button class="btn-outline si-link explore-btn" data-service="Farmer Training" style="border:none;background:none;padding:0;box-shadow:none;">Explore Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FARM-TO-TABLE SPOTLIGHT -->
+    <section id="farm-spotlight" style="padding: 90px 0; background: linear-gradient(180deg, rgba(15,40,20,0.75) 0%, rgba(10,26,14,0.88) 100%); position: relative; overflow: hidden;">
+      <div class="section-wrapper" style="position: relative; z-index: 2;">
+        <div class="section-header reveal" style="text-align: center; margin-bottom: 70px;">
+          <div class="section-badge">Real-Time Transparency</div>
+          <h2 class="section-title">Farm-to-Table <span>Spotlight</span></h2>
+          <p class="section-desc">Watch every batch move from our soil to your doorstep with live timeline tracking.</p>
+          <div class="live-clock reveal" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.45); border: 1px solid rgba(74,222,128,0.35); padding: 10px 22px; border-radius: 50px; backdrop-filter: blur(10px); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 1.5px; font-size: 0.85rem;">
+            <span class="clock-dot" style="width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,0.8); animation: clockPulse 1s ease-in-out infinite;"></span>
+            <span id="spotlightClock">--:--:--</span>
+          </div>
+        </div>
+        <style>
+          @keyframes clockPulse {
+            0%,100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.4; }
+          }
+          .spotlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; z-index: 2; }
+          .spotlight-card { background: rgba(255,255,255,0.92); border: 1px solid rgba(255,255,255,0.55); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
+          .spotlight-card:hover { box-shadow: 0 28px 70px rgba(0,0,0,0.35); }
+          .spotlight-card__icon { font-size: 2.6rem; margin-bottom: 14px; display: block; }
+          .spotlight-card__title { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.1rem; color: var(--text-dark); margin-bottom: 10px; }
+          .spotlight-card__desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+          @media (max-width: 900px) { .spotlight-grid { grid-template-columns: 1fr 1fr; } }
+          @media (max-width: 560px) { .spotlight-grid { grid-template-columns: 1fr; } }
+          .farm-leaf-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+          .farm-leaf-layer .leaf { position: absolute; top: -60px; width: 28px; height: 28px; background: linear-gradient(135deg, rgba(74,222,128,0.85) 0%, rgba(21,128,61,0.9) 100%); border-radius: 0 75% 0 75%; animation: farmLeafFall linear infinite; opacity: 0; }
+          .farm-leaf-layer .leaf:nth-child(1) { left: 8%; animation-duration: 13s; animation-delay: 0s; width: 24px; height: 24px; }
+          .farm-leaf-layer .leaf:nth-child(2) { left: 22%; animation-duration: 17s; animation-delay: -3s; width: 32px; height: 32px; }
+          .farm-leaf-layer .leaf:nth-child(3) { left: 45%; animation-duration: 14s; animation-delay: -6s; }
+          .farm-leaf-layer .leaf:nth-child(4) { left: 67%; animation-duration: 19s; animation-delay: -2s; width: 26px; height: 26px; }
+          .farm-leaf-layer .leaf:nth-child(5) { left: 85%; animation-duration: 15s; animation-delay: -8s; width: 30px; height: 30px; }
+          @keyframes farmLeafFall {
+            0% { transform: translateY(-60px) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+            8% { opacity: 0.9; }
+            88% { opacity: 0.85; }
+            100% { transform: translateY(720px) translateX(60px) rotate(480deg) scale(0.9); opacity: 0; }
+          }
+        </style>
+        <div class="spotlight-grid">
+          <div class="spotlight-card reveal" style="transition-delay: 0s;">
+            <img src="./images/photo-1464226184884-fa280b87c399.webp" alt="Soil preparation" style="width:100%; height:180px; object-fit:cover; border-radius:16px; margin-bottom:18px; box-shadow:0 12px 30px rgba(0,0,0,0.15);" loading="lazy">
+            <span class="spotlight-card__icon">🌍</span>
+            <h3 class="spotlight-card__title">Soil Lab Testing</h3>
+            <p class="spotlight-card__desc">Real-time pH, moisture, and nutrient diagnostics at our certified lab before planting begins.</p>
+          </div>
+          <div class="spotlight-card reveal" style="transition-delay: 0.12s;">
+            <img src="./images/photo-1625246333195-78d9c38ad449.webp" alt="Drone monitoring" style="width:100%; height:180px; object-fit:cover; border-radius:16px; margin-bottom:18px; box-shadow:0 12px 30px rgba(0,0,0,0.15);" loading="lazy">
+            <span class="spotlight-card__icon">🚁</span>
+            <h3 class="spotlight-card__title">Drone Scanning</h3>
+            <p class="spotlight-card__desc">Live multispectral field scans every 4 hours to monitor crop health, water stress, and pest activity.</p>
+          </div>
+          <div class="spotlight-card reveal" style="transition-delay: 0.24s;">
+            <img src="./images/photo-1500937386664-56d1dfef3854.webp" alt="Harvest delivery" style="width:100%; height:180px; object-fit:cover; border-radius:16px; margin-bottom:18px; box-shadow:0 12px 30px rgba(0,0,0,0.15);" loading="lazy">
+            <span class="spotlight-card__icon">🚚</span>
+            <h3 class="spotlight-card__title">Cold-Chain Dispatch</h3>
+            <p class="spotlight-card__desc">Temperature-tracked logistics ensure produce leaves the field within 6 hours of harvest.</p>
+          </div>
+        </div>
+
+        <!-- Floating leaf particles -->
+        <div class="farm-leaf-layer" aria-hidden="true">
+          <span class="leaf"></span>
+          <span class="leaf"></span>
+          <span class="leaf"></span>
+          <span class="leaf"></span>
+          <span class="leaf"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE FIELD PULSE -->
+    <section id="farm-pulse" style="padding: 100px 0; position: relative; overflow: hidden;">
+      <div class="section-wrapper" style="position: relative; z-index: 2;">
+        <div class="section-header reveal" style="text-align: center; margin-bottom: 60px;">
+          <div class="section-badge">Real-Time Impact</div>
+          <h2 class="section-title">Live <span>Field Pulse</span></h2>
+          <p class="section-desc">Animated metrics powered by live sensor feeds across 250+ acres.</p>
+        </div>
+
+        <div class="pulse-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;">
+          <div class="pulse-card glass-card reveal" style="transition-delay:0.05s; padding: 32px; border-radius: var(--radius);">
+            <div class="pulse-card__head" style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+              <span style="font-size:1.8rem;">💧</span>
+              <div>
+                <h3 style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.2rem; color:var(--text-dark);">Smart Irrigation</h3>
+                <p style="color:var(--text-mid); font-size:0.85rem; margin-top:3px;">Sub-surface drip networks</p>
+              </div>
+            </div>
+            <div class="pulse-card__image" style="height:180px; position:relative; border-radius:16px; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,0.15);">
+              <img src="./images/photo-1586771107445-d3ca888129ff.webp" alt="Smart irrigation" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+              <div style="position:absolute; bottom:14px; left:16px; background:rgba(0,0,0,0.55); backdrop-filter:blur(8px); color:#fff; padding:7px 14px; border-radius:50px; font-family:'Outfit',sans-serif; font-weight:800; font-size:0.78rem; letter-spacing:0.4px;">Water Save: 62%</div>
+            </div>
+            <div class="pulse-stat" style="margin-top:18px; display:flex; justify-content:space-between; align-items:center;">
+              <span class="pulse-stat__num" data-count="62" data-suffix="%" style="font-family:'Outfit',sans-serif; font-weight:900; font-size:2.2rem; color:#16a34a; line-height:1;">0%</span>
+              <span class="pulse-stat__lbl" style="font-size:0.78rem; color:var(--text-mid); text-transform:uppercase; letter-spacing:1px;">Avg Savings</span>
+            </div>
+          </div>
+
+          <div class="pulse-card glass-card reveal" style="transition-delay:0.15s; padding: 32px; border-radius: var(--radius);">
+            <div class="pulse-card__head" style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+              <span style="font-size:1.8rem;">🌱</span>
+              <div>
+                <h3 style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.2rem; color:var(--text-dark);">Green Cover Index</h3>
+                <p style="color:var(--text-mid); font-size:0.85rem; margin-top:3px;">Satellite NDVI readings</p>
+              </div>
+            </div>
+            <div class="pulse-card__image" style="height:180px; position:relative; border-radius:16px; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,0.15);">
+              <img src="./images/photo-1471193945509-9ad0617afabf.webp" alt="Green cover" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+              <div style="position:absolute; bottom:14px; left:16px; background:rgba(0,0,0,0.55); backdrop-filter:blur(8px); color:#fff; padding:7px 14px; border-radius:50px; font-family:'Outfit',sans-serif; font-weight:800; font-size:0.78rem; letter-spacing:0.4px;">Live Feed</div>
+            </div>
+            <div class="pulse-stat" style="margin-top:18px; display:flex; justify-content:space-between; align-items:center;">
+              <span class="pulse-stat__num" data-count="87" data-suffix="%" style="font-family:'Outfit',sans-serif; font-weight:900; font-size:2.2rem; color:#16a34a; line-height:1;">0%</span>
+              <span class="pulse-stat__lbl" style="font-size:0.78rem; color:var(--text-mid); text-transform:uppercase; letter-spacing:1px;">Coverage Rate</span>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="service-drawer" id="serviceDrawer">
+      <button class="drawer-close" id="drawerClose" aria-label="Close Drawer">×</button>
+      
+      <div style="margin-bottom: 8px;">
+        <span class="banner-badge">Booking Form</span>
+        <h2 style="font-family: 'Playfair Display', serif; color: var(--text-dark); margin-top: 8px;">Inquire About Service</h2>
+        <p style="color: var(--text-mid); font-size: 0.95rem;">Send details about your farm to schedule a site visit with our experts.</p>
+      </div>
+
+      <form class="contact-form-box" id="drawerForm" style="padding:0;box-shadow:none;background:none;">
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Selected Service</label>
+          <select id="drawerService" required>
+            <option value="Crop Cultivation">Crop Cultivation & Harvesting</option>
+            <option value="Livestock Management">Livestock Management</option>
+            <option value="Soil Analysis">Soil Analysis & Treatment</option>
+            <option value="Produce Distribution">Produce Distribution</option>
+            <option value="Drone Monitoring">Drone Crop Monitoring</option>
+            <option value="Farmer Training">Farmer Training Programs</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" required id="drawerName">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" required id="drawerEmail">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Farm Size (in Acres)</label>
+          <input type="number" placeholder="e.g. 25" required id="drawerSizeVal">
+        </div>
+        <div class="form-group" style="margin-bottom: 28px;">
+          <label>Additional Information</label>
+          <textarea placeholder="Describe your farm layout, soil type, and location..." required id="drawerMsg"></textarea>
+        </div>
+        <button class="form-submit" type="submit" id="drawerSubmitBtn">
+          <span>Submit Inquiry</span> 🌿
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="section-wrapper">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" style="text-decoration:none; display:inline-block; margin-bottom:16px;">
+            <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">
+          </a>
+          <p>Cultivating a sustainable future through responsible farming, innovative technology, and deep respect for the land and the communities we serve.</p>
+          <div class="footer-social">
+            <a href="./404.html" class="social-link" title="Facebook">𝑓</a>
+            <a href="./404.html" class="social-link" title="Twitter">𝕏</a>
+            <a href="./404.html" class="social-link" title="Instagram">📷</a>
+            <a href="./404.html" class="social-link" title="YouTube">▶</a>
+            <a href="./404.html" class="social-link" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./features.html">Features</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="./services.html">Crop Cultivation</a></li>
+            <li><a href="./services.html">Livestock Care</a></li>
+            <li><a href="./services.html">Soil Analysis</a></li>
+            <li><a href="./services.html">Drone Monitoring</a></li>
+            <li><a href="./services.html">Distribution</a></li>
+            <li><a href="./services.html">Farmer Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <div class="newsletter-box">
+            <p>Subscribe for farming tips, seasonal updates, and organic living insights delivered monthly.</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" aria-label="Newsletter email">
+              <button>✉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Stackly. All rights reserved. Made with 🌿 for a greener planet.</p>
+        <div class="footer-bottom-links">
+          <a href="./404.html">Privacy Policy</a>
+          <a href="./404.html">Terms of Use</a>
+          <a href="./404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="./app.js"></script>
+  <script>
+    /* ===== DRAWER CONTROLS ===== */
+    const drawer = document.getElementById('serviceDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const closeBtn = document.getElementById('drawerClose');
+    const serviceSelect = document.getElementById('drawerService');
+    const submitBtn = document.getElementById('drawerSubmitBtn');
+    const drawerForm = document.getElementById('drawerForm');
+
+    function openDrawer(serviceVal) {
+      if (serviceVal && serviceSelect) {
+        serviceSelect.value = serviceVal;
+      }
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.explore-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const serviceVal = btn.getAttribute('data-service');
+        openDrawer(serviceVal);
+      });
+    });
+
+    document.querySelectorAll('.pulse-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-16px) scale(1.02)';
+        this.style.boxShadow = '0 45px 100px rgba(0,0,0,0.28), 0 0 0 4px rgba(74,222,128,0.4), 0 70px 130px rgba(34,197,94,0.22)';
+        this.style.borderColor = 'rgba(74,222,128,0.7)';
+        this.style.background = 'rgba(255,255,255,0.98)';
+        const img = this.querySelector('.pulse-card__image img');
+        const num = this.querySelector('.pulse-stat__num');
+        const title = this.querySelector('h3');
+        if (img) img.style.transform = 'scale(1.08)';
+        if (num) num.style.transform = 'scale(1.12)';
+        if (title) { title.style.transform = 'translateY(-3px)'; title.style.color = '#16a34a'; }
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = '';
+        this.style.boxShadow = '';
+        this.style.borderColor = '';
+        this.style.background = '';
+        const img = this.querySelector('.pulse-card__image img');
+        const num = this.querySelector('.pulse-stat__num');
+        const title = this.querySelector('h3');
+        if (img) img.style.transform = '';
+        if (num) num.style.transform = '';
+        if (title) { title.style.transform = ''; title.style.color = ''; }
+      });
+    });
+
+    document.querySelectorAll('.pulse-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-16px) scale(1.02)';
+        this.style.boxShadow = '0 45px 100px rgba(0,0,0,0.28), 0 0 0 4px rgba(74,222,128,0.4), 0 70px 130px rgba(34,197,94,0.22)';
+        this.style.borderColor = 'rgba(74,222,128,0.7)';
+        this.style.background = 'rgba(255,255,255,0.98)';
+        const img = this.querySelector('.pulse-card__image img');
+        const num = this.querySelector('.pulse-stat__num');
+        const title = this.querySelector('h3');
+        if (img) img.style.transform = 'scale(1.08)';
+        if (num) num.style.transform = 'scale(1.12)';
+        if (title) { title.style.transform = 'translateY(-3px)'; title.style.color = '#16a34a'; }
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = '';
+        this.style.boxShadow = '';
+        this.style.borderColor = '';
+        this.style.background = '';
+        const img = this.querySelector('.pulse-card__image img');
+        const num = this.querySelector('.pulse-stat__num');
+        const title = this.querySelector('h3');
+        if (img) img.style.transform = '';
+        if (num) num.style.transform = '';
+        if (title) { title.style.transform = ''; title.style.color = ''; }
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (overlay) overlay.addEventListener('click', closeDrawer);
+
+    if (drawerForm) {
+      drawerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        submitBtn.innerHTML = '✅ Inquiry Registered!';
+        submitBtn.style.background = 'linear-gradient(135deg, #27ae60, #1e8449)';
+        
+        // Reset form inputs
+        document.getElementById('drawerName').value = '';
+        document.getElementById('drawerEmail').value = '';
+        document.getElementById('drawerSizeVal').value = '';
+        document.getElementById('drawerMsg').value = '';
+        
+        setTimeout(() => {
+          submitBtn.innerHTML = '<span>Submit Inquiry</span> 🌿';
+          submitBtn.style.background = '';
+          closeDrawer();
+        }, 2000);
+      });
+    }
+    
+    /* ===== SERVICES PAGE: REAL-TIME CLOCK ===== */
+    (function() {
+      const clockEl = document.getElementById('spotlightClock');
+      if (!clockEl) return;
+      const tick = function() {
+        const now = new Date();
+        const pad = function(n) { return n < 10 ? '0' + n : n; };
+        clockEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* ===== SERVICES PAGE: FARM LEAF PARTICLES ===== */
+    (function() {
+      var layer = document.querySelector('.farm-leaf-layer');
+      if (!layer) return;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < 18; i++) {
+        var leaf = document.createElement('span');
+        leaf.className = 'leaf';
+        leaf.style.left = (Math.random() * 100) + '%';
+        leaf.style.animationDuration = (10 + Math.random() * 14) + 's';
+        leaf.style.animationDelay = (-Math.random() * 18) + 's';
+        leaf.style.opacity = (0.35 + Math.random() * 0.55).toString();
+        leaf.style.transform = 'scale(' + (0.7 + Math.random() * 0.8) + ')';
+        frag.appendChild(leaf);
+      }
+      layer.appendChild(frag);
+    })();
+  </script>
+</body>
+</html>
+
+

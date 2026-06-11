@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgroVerde – Smart agriculture solutions, organic farming, sustainable crop cultivation and modern farm technology.">
+  <title>Stackly – Smart Agriculture &amp; Sustainable Farming</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <!-- Fonts: Outfit (heavy) + Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Site-wide styles -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Preload AgroVerde Logo -->
+  <link rel="preload" as="image" href="./logo.webp" type="image/webp">
+
+  <style>
+  /* =====================================================
+     PREMIUM HERO — AgroVerde Smart Agriculture
+     Bootstrap 5 · Outfit 900 · Natural webp bg <100KB
+  ===================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { overflow-x: hidden; font-family: 'Nunito', sans-serif; }
+
+  /* ─── Hero Wrapper ─── */
+  .ag-hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ─── Background Photo ───────────────────────────────
+     Unsplash farm field, w=1400 q=48 webp ≈ 55-65 KB  */
+  .ag-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      url('./images/photo-1500382017468-9049fed747ef.webp')
+      center / cover no-repeat;
+    animation: heroBgZoom 20s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes heroBgZoom {
+    from { transform: scale(1.00) translateX(0); }
+    to   { transform: scale(1.10) translateX(-1.5%); }
+  }
+
+  /* Cinematic dark-green gradient overlay */
+  .ag-hero__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      155deg,
+      rgba(3, 18, 6, 0.88)  0%,
+      rgba(6, 38, 12, 0.60) 45%,
+      rgba(3, 14, 6, 0.92) 100%
+    );
+  }
+  /* Right-side fade so the image peeks through */
+  .ag-hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 80% at 80% 40%,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,0.55) 100%
+    );
+  }
+
+  /* ─── Fine Grid Pattern ─── */
+  .ag-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(74,222,128,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,222,128,0.04) 1px, transparent 1px);
+    background-size: 68px 68px;
+    animation: gridIn 3s ease forwards;
+    pointer-events: none;
+  }
+  @keyframes gridIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── Glowing orbs (background bokeh) ─── */
+  .ag-hero__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .ag-hero__orb--1 {
+    width: 420px; height: 420px;
+    background: rgba(34, 197, 94, 0.14);
+    top: -80px; left: -60px;
+    animation: orbFloat1 12s ease-in-out infinite;
+  }
+  .ag-hero__orb--2 {
+    width: 340px; height: 340px;
+    background: rgba(74, 222, 128, 0.10);
+    bottom: 80px; right: -40px;
+    animation: orbFloat2 15s ease-in-out infinite;
+  }
+  @keyframes orbFloat1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%      { transform: translate(30px,40px) scale(1.1); }
+  }
+  @keyframes orbFloat2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%      { transform: translate(-25px,-30px) scale(1.12); }
+  }
+
+  /* ─── Main content layer ─── */
+  .ag-hero__inner {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 20px 0 60px; /* Reduced top padding to close gap */
+  }
+
+  /* ─── LEFT TEXT COLUMN ─── */
+
+  /* Animated badge - Premium leaf-shaped design */
+  .ag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1.5px solid rgba(74, 222, 128, 0.45);
+    box-shadow: 
+      inset 0 0 15px rgba(74, 222, 128, 0.15),
+      0 8px 25px rgba(16, 185, 129, 0.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 9px 22px;
+    border-radius: 0px 24px 0px 24px; /* Organic leaf-like border radius */
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #a7f3d0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    animation: badgeSlideIn 0.8s 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+    transition: all 0.3s ease;
+  }
+  .ag-badge:hover {
+    border-color: #4ade80;
+    box-shadow: 
+      inset 0 0 20px rgba(74, 222, 128, 0.25),
+      0 12px 30px rgba(16, 185, 129, 0.35);
+    transform: scale(1.03) translateY(-1px);
+  }
+  .ag-badge__dot {
+    display: inline-block;
+    font-size: 0.9rem;
+    animation: leafBreeze 2.5s ease-in-out infinite;
+  }
+  @keyframes leafBreeze {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50%      { transform: rotate(12deg) scale(1.15); }
+  }
+  @keyframes badgeSlideIn {
+    from { opacity: 0; transform: translateX(-35px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Giant headline - Responsive font scaling & leaf aesthetics */
+  .ag-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.8rem, 6.2vw, 5.8rem); /* Slightly smaller to prevent text cut-off on mid screens */
+    line-height: 0.94;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 24px;
+    animation: titleUp 0.9s 0.45s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .ag-title__accent {
+    display: block;
+    background: linear-gradient(90deg, #4ade80 0%, #a7f3d0 50%, #4ade80 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    animation: titleUp 0.9s 0.45s cubic-bezier(0.22,1,0.36,1) both,
+               shimmer 4s 1.5s linear infinite;
+    text-shadow: 0 0 40px rgba(74, 222, 128, 0.25);
+  }
+  @keyframes shimmer {
+    from { background-position: 0% center; }
+    to   { background-position: 200% center; }
+  }
+  @keyframes titleUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Leaf Particle System ─── */
+  .ag-hero__leaves {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ag-hero__leaf {
+    position: absolute;
+    top: -60px;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.75) 0%, rgba(22, 163, 74, 0.85) 100%);
+    border-radius: 0 75% 0 75%;
+    box-shadow: 
+      inset -3px -3px 8px rgba(0,0,0,0.1),
+      0 8px 20px rgba(22, 163, 74, 0.25);
+    backdrop-filter: blur(1px);
+    transform-origin: center;
+  }
+  .ag-hero__leaf::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-left: 2.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0 75% 0 75%;
+    transform: rotate(45deg);
+    transform-origin: top left;
+  }
+
+  /* Variations in size, color, delay, position */
+  .ag-hero__leaf--1 {
+    left: 10%;
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, rgba(134, 239, 172, 0.8) 0%, rgba(34, 197, 94, 0.85) 100%);
+    animation: leafFall1 14s linear infinite;
+  }
+  .ag-hero__leaf--2 {
+    left: 35%;
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.7) 0%, rgba(21, 128, 61, 0.8) 100%);
+    animation: leafFall2 18s linear infinite;
+    animation-delay: -3s;
+  }
+  .ag-hero__leaf--3 {
+    left: 55%;
+    width: 24px; height: 24px;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.75) 0%, rgba(202, 138, 4, 0.85) 100%); /* golden leaf */
+    animation: leafFall3 12s linear infinite;
+    animation-delay: -6s;
+  }
+  .ag-hero__leaf--4 {
+    left: 75%;
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.8) 0%, rgba(22, 163, 74, 0.9) 100%);
+    animation: leafFall1 16s linear infinite;
+    animation-delay: -2s;
+  }
+  .ag-hero__leaf--5 {
+    left: 90%;
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, rgba(134, 239, 172, 0.75) 0%, rgba(34, 197, 94, 0.8) 100%);
+    animation: leafFall2 15s linear infinite;
+    animation-delay: -8s;
+  }
+  .ag-hero__leaf--6 {
+    left: 23%;
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.85) 0%, rgba(21, 128, 61, 0.9) 100%);
+    animation: leafFall3 20s linear infinite;
+    animation-delay: -5s;
+  }
+
+  /* Decorative background glass leaves */
+  .ag-hero__deco-leaf {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.8;
+    filter: blur(2px);
+    animation: leafFloat 8s ease-in-out infinite alternate;
+  }
+  .ag-hero__deco-leaf--left {
+    width: 250px;
+    height: 250px;
+    left: -50px;
+    bottom: 15%;
+    transform: rotate(15deg);
+    animation-delay: 0s;
+  }
+  .ag-hero__deco-leaf--right {
+    width: 300px;
+    height: 300px;
+    right: -60px;
+    top: 10%;
+    transform: rotate(-25deg);
+    animation-delay: -3s;
+  }
+
+  @keyframes leafFloat {
+    0% { transform: translateY(0) rotate(var(--rot-base, 15deg)); }
+    100% { transform: translateY(-15px) rotate(calc(var(--rot-base, 15deg) + 8deg)); }
+  }
+  .ag-hero__deco-leaf--left { --rot-base: 15deg; }
+  .ag-hero__deco-leaf--right { --rot-base: -25deg; }
+
+  /* Different falling paths for natural random feel */
+  @keyframes leafFall1 {
+    0% {
+      transform: translateY(-5vh) translateX(0) rotate(0deg) scale(0.9);
+      opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+      transform: translateY(105vh) translateX(80px) rotate(480deg) scale(0.9);
+      opacity: 0;
+    }
+  }
+  @keyframes leafFall2 {
+    0% {
+      transform: translateY(-5vh) translateX(0) rotate(0deg) scale(1.1);
+      opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% {
+      transform: translateY(105vh) translateX(-100px) rotate(-360deg) scale(0.8);
+      opacity: 0;
+    }
+  }
+  @keyframes leafFall3 {
+    0% {
+      transform: translateY(-5vh) translateX(0) rotate(0deg) scale(1);
+      opacity: 0;
+    }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% {
+      transform: translateY(105vh) translateX(50px) rotate(270deg) scale(1);
+      opacity: 0;
+    }
+  }
+
+  /* Description */
+  .ag-desc {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s 0.6s ease both;
+  }
+
+  /* CTA Buttons */
+  .ag-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+    animation: fadeUp 0.9s 0.72s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .ag-btn--primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 34px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.96rem;
+    border-radius: 50px;
+    text-decoration: none !important;
+    letter-spacing: 0.2px;
+    box-shadow: 0 8px 30px rgba(34,197,94,0.50), 0 2px 10px rgba(0,0,0,0.25);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .ag-btn--primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .ag-btn--primary:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 44px rgba(34,197,94,0.55), 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .ag-btn--primary:hover::before { opacity: 1; }
+  .ag-btn--outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #fff !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.96rem;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.28);
+    text-decoration: none !important;
+    transition: all 0.28s ease;
+  }
+  .ag-btn--outline:hover {
+    background: rgba(74,222,128,0.15);
+    border-color: #4ade80;
+    color: #4ade80 !important;
+    transform: translateY(-3px);
+  }
+
+  /* Inline mini-stats below buttons */
+  .ag-mini-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.9s 0.85s ease both;
+  }
+  .ag-mini-stat__num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    display: block;
+  }
+  .ag-mini-stat__lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 4px;
+    display: block;
+  }
+  .ag-mini-stat {
+    position: relative;
+    padding-left: 14px;
+  }
+  .ag-mini-stat::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 3px; height: calc(100% - 6px);
+    background: linear-gradient(to bottom, #4ade80, transparent);
+    border-radius: 2px;
+  }
+
+  /* ─── RIGHT VISUAL COLUMN ─── */
+  .ag-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 560px;
+    animation: fadeUp 1s 0.35s ease both;
+  }
+
+  /* Main farm image card */
+  .ag-img-card {
+    position: relative;
+    width: 92%;
+    max-width: 480px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow:
+      0 40px 90px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(74,222,128,0.15);
+    transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+    transition: transform 0.5s ease;
+  }
+  .ag-img-card:hover {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+  }
+  .ag-img-card img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .ag-img-card:hover img { transform: scale(1.04); }
+
+  /* Green bottom label bar on image */
+  .ag-img-card__bar {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ag-img-card__bar-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .ag-img-card__bar-badge {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* ─── Hero Image Slider ─── */
+  .ag-slider {
+    position: relative;
+    user-select: none;
+  }
+  .ag-slides-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .ag-slide {
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .ag-slide.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ag-slide:not(.active) {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .ag-slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(13, 31, 16, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 6;
+    transition: all 0.25s ease;
+  }
+  .ag-slider-btn:hover {
+    background: #16a34a;
+    border-color: #4ade80;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+    transform: translateY(-50%) scale(1.1);
+  }
+  .ag-slider-btn--prev { left: 16px; }
+  .ag-slider-btn--next { right: 16px; }
+
+  .ag-slider-indicators {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 6;
+  }
+  .ag-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .ag-indicator.active {
+    width: 20px;
+    border-radius: 4px;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+  }
+
+  /* ─── Floating Cards ─── */
+  .ag-float-card {
+    position: absolute;
+    background: rgba(255,255,255,0.97);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.20), 0 4px 16px rgba(0,0,0,0.10);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation-fill-mode: both;
+  }
+
+  /* Rating card — top left of visual */
+  .ag-float-card--rating {
+    top: 20px;
+    left: -20px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(251,191,36,0.20);
+    animation: cardPopLeft 0.85s 0.9s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardPopLeft {
+    from { opacity:0; transform: scale(0.7) translateX(-20px); }
+    to   { opacity:1; transform: scale(1) translateX(0); }
+  }
+  .ag-rating-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .ag-rating-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0d1f10;
+    line-height: 1;
+  }
+  .ag-rating-stars { color: #fbbf24; font-size: 0.72rem; margin-top: 2px; }
+  .ag-rating-lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  /* Community card — bottom right */
+  .ag-float-card--community {
+    bottom: 30px;
+    right: -16px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 230px;
+    border: 1px solid rgba(34,197,94,0.15);
+    animation: cardPopRight 0.85s 1.05s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardPopRight {
+    from { opacity:0; transform: scale(0.7) translateX(20px); }
+    to   { opacity:1; transform: scale(1) translateX(0); }
+  }
+  /* Floating leaf */
+  .ag-float-card--community::before {
+    content: '🌿';
+    position: absolute;
+    top: -13px; left: 14px;
+    font-size: 1.3rem;
+    animation: leafWave 2.6s 2s ease-in-out infinite;
+  }
+  @keyframes leafWave {
+    0%,100% { transform: rotate(-8deg) translateY(0); }
+    50%      { transform: rotate(8deg) translateY(-7px); }
+  }
+  .ag-avatars { display: flex; align-items: center; }
+  .ag-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    object-fit: cover;
+    margin-left: -9px;
+    transition: transform 0.22s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .ag-avatar:first-child { margin-left: 0; }
+  .ag-avatar:hover { transform: scale(1.18) translateY(-4px); z-index: 2; position: relative; }
+  .ag-avatar-plus {
+    width: 36px; height: 36px;
+    border-radius: 10px; /* Rounded square */
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin-left: -9px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(34,197,94,0.4);
+    flex-shrink: 0;
+  }
+  .ag-community-info { flex: 1; min-width: 0; }
+  .ag-community-count {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #0d1f10;
+    line-height: 1;
+  }
+  .ag-community-lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 3px;
+  }
+
+  /* Harvest badge — top right corner of image */
+  .ag-float-card--harvest {
+    top: 50%;
+    right: -22px;
+    transform: translateY(-50%);
+    padding: 14px 16px;
+    text-align: center;
+    border: 1px solid rgba(34,197,94,0.20);
+    animation: cardPopRight 0.85s 1.2s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .ag-harvest-icon {
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 4px;
+    animation: iconSpin 4s 2s ease-in-out infinite;
+  }
+  @keyframes iconSpin {
+    0%,100% { transform: rotate(-5deg) scale(1); }
+    50%      { transform: rotate(5deg) scale(1.15); }
+  }
+  .ag-harvest-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #16a34a;
+    line-height: 1;
+  }
+  .ag-harvest-lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* ─── Scroll indicator ─── */
+  .ag-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeIn 1s 1.8s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .ag-scroll__label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .ag-scroll__mouse {
+    width: 22px; height: 34px;
+    border: 2px solid rgba(74,222,128,0.45);
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 5px;
+  }
+  .ag-scroll__wheel {
+    width: 3px; height: 7px;
+    background: #4ade80;
+    border-radius: 2px;
+    animation: wheelScroll 1.8s ease-in-out infinite;
+  }
+  @keyframes wheelScroll {
+    0%   { transform: translateY(0); opacity: 1; }
+    80%  { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+
+  /* ─── Stats strip ─── */
+  .ag-stats-strip {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    background: rgba(3,14,6,0.82);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-top: 1px solid rgba(74,222,128,0.18);
+  }
+  .ag-stat {
+    flex: 1;
+    max-width: 200px;
+    padding: 22px 12px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    cursor: default;
+    transition: background 0.25s ease;
+    position: relative;
+  }
+  .ag-stat::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%; height: 2px;
+    background: linear-gradient(90deg, transparent, #4ade80, transparent);
+    transition: transform 0.3s ease;
+    border-radius: 2px;
+  }
+  .ag-stat:hover { background: rgba(74,222,128,0.06); }
+  .ag-stat:hover::after { transform: translateX(-50%) scaleX(1); }
+  .ag-stat:last-child { border-right: none; }
+  .ag-stat__num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #4ade80;
+    line-height: 1;
+    display: block;
+  }
+  .ag-stat__suffix {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #4ade80;
+  }
+  .ag-stat__lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ─── Responsive ─── */
+   @media (max-width: 991px) {
+    .ag-hero__inner { padding: 70px 0 30px; }
+    .ag-visual { height: 420px; margin-top: 40px; }
+    .ag-img-card img { height: 320px; }
+    .ag-float-card--rating { left: 0; }
+    .ag-float-card--community { right: 0; }
+    .ag-float-card--harvest { display: none; }
+    .ag-title { font-size: clamp(3rem, 8vw, 5rem); }
+  }
+  @media (max-width: 767px) {
+    .ag-title { font-size: clamp(2.8rem, 11vw, 4.5rem); }
+    .ag-visual { height: 360px; }
+    .ag-img-card { width: 100%; }
+    .ag-img-card img { height: 260px; }
+    .ag-float-card--rating { top: 5px; left: 5px; }
+    .ag-float-card--community { bottom: 5px; right: 5px; min-width: 190px; }
+    .ag-stat { flex: 0 0 50%; max-width: 50%; }
+    .ag-scroll { display: none; }
+  }
+  @media (max-width: 480px) {
+    .ag-title { font-size: clamp(2.4rem, 13vw, 3.5rem); }
+    .ag-btn--primary, .ag-btn--outline { padding: 13px 24px; font-size: 0.88rem; }
+    .ag-mini-stats { gap: 18px; }
+    .ag-mini-stat__num { font-size: 1.4rem; }
+  }
+  </style>
+
+  <style>
+    .cta-advanced {
+      position: relative;
+      overflow: visible;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .cta-advanced::before {
+      content: '';
+      position: absolute;
+      inset: -30px;
+      background: radial-gradient(circle at 50% 50%, rgba(34,197,94,0.12), transparent 55%),
+                  radial-gradient(circle at 80% 20%, rgba(250,204,21,0.08), transparent 45%),
+                  radial-gradient(circle at 20% 70%, rgba(34,197,94,0.10), transparent 45%);
+      filter: blur(18px);
+      animation: ctaGlow 4s ease-in-out infinite alternate, ctaDrift 10s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: inherit;
+    }
+    .cta-advanced .glass-card {
+      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease;
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-advanced .glass-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.7s ease;
+      pointer-events: none;
+    }
+    .cta-advanced .glass-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.18), 0 0 0 4px rgba(74,222,128,0.3), 0 50px 100px rgba(34,197,94,0.18);
+    }
+    .cta-advanced .glass-card:hover::after {
+      left: 140%;
+    }
+    @keyframes ctaGlow {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.04) translateX(0.8%); }
+    }
+    @keyframes ctaDrift {
+      0%,100% { transform: translate(0%,0%); }
+      33% { transform: translate(1.2%,-0.8%); }
+      66% { transform: translate(-0.9%,1.1%); }
+    }
+ </style>
+</head>
+
+<body class="page-home">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;"></div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar">
+    <a href="./index.html" class="nav-logo">     <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">   </a>
+    <ul class="nav-links">
+      <li><a href="./index.html" class="active">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./services.html">Services</a></li>
+      <li><a href="./features.html">Features</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./login.html" class="nav-btn">Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./index.html" class="active">🏠 Home</a>
+    <a href="./about.html">🌱 About Us</a>
+    <a href="./services.html">🌾 Services</a>
+    <a href="./features.html">⭐ Features</a>
+    <a href="./blog.html">📰 Blog Articles</a>
+    <a href="./contact.html">📞 Contact Us</a>
+    <a href="./login.html" style="color:var(--gold);font-weight:800;margin-top:8px;">🔐 Login</a>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════
+         PREMIUM HERO SECTION
+    ══════════════════════════════════════════════ -->
+    <section id="home" class="ag-hero" aria-label="Smart Agriculture Hero">
+
+      <!-- Layer 0: Background field photo -->
+      <div class="ag-hero__bg" aria-hidden="true"></div>
+
+      <!-- Layer 1: Grid + glowing orbs -->
+      <div class="ag-hero__grid" aria-hidden="true"></div>
+      <div class="ag-hero__orb ag-hero__orb--1" aria-hidden="true"></div>
+      <div class="ag-hero__orb ag-hero__orb--2" aria-hidden="true"></div>
+
+      <!-- Floating Leaf Particles (Sways & Falls) -->
+      <div class="ag-hero__leaves" aria-hidden="true">
+        <div class="ag-hero__leaf ag-hero__leaf--1"></div>
+        <div class="ag-hero__leaf ag-hero__leaf--2"></div>
+        <div class="ag-hero__leaf ag-hero__leaf--3"></div>
+        <div class="ag-hero__leaf ag-hero__leaf--4"></div>
+        <div class="ag-hero__leaf ag-hero__leaf--5"></div>
+        <div class="ag-hero__leaf ag-hero__leaf--6"></div>
+      </div>
+
+      <!-- Giant Decorative Glass Leaves for Parallax Depth -->
+      <div class="ag-hero__deco-leaf ag-hero__deco-leaf--left" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 190C10 190 70 130 90 90C110 50 150 10 190 10C190 10 150 50 130 90C110 130 10 190 10 190Z" fill="url(#leafGrad1)"/>
+          <path d="M10 190C50 150 90 90 90 90" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="leafGrad1" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#15803d" stop-opacity="0.15"/>
+              <stop offset="50%" stop-color="#22c55e" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="ag-hero__deco-leaf ag-hero__deco-leaf--right" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M190 190C190 190 130 130 110 90C90 50 50 10 10 10C10 10 50 50 70 90C90 130 190 190 190 190Z" fill="url(#leafGrad2)"/>
+          <path d="M190 190C150 150 110 90 110 90" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="leafGrad2" x1="1" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#166534" stop-opacity="0.1"/>
+              <stop offset="50%" stop-color="#16a34a" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#86efac" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Layer 2: Main content using Bootstrap grid -->
+      <div class="ag-hero__inner w-100">
+        <div class="container-xl px-4">
+          <div class="row align-items-center g-5">
+
+            <!-- ── Left: Text Content ── -->
+            <div class="col-lg-6 col-md-12">
+
+              <!-- Leaf-themed Badge -->
+              <div class="ag-badge">
+                <span class="ag-badge__dot">🍃</span>
+                Leaf-Driven Bio-Tech
+              </div>
+
+              <!-- Main headline -->
+              <h1 class="ag-title">
+                Smart
+                <span class="ag-title__accent">Leaf-Tech</span>
+                Farming
+              </h1>
+
+              <!-- Description -->
+              <p class="ag-desc">
+                Harnessing real-time leaf-canopy analytics and natural plant bio-intelligence.
+                We optimize chlorophyll performance and organic crop cycles to cultivate
+                nutrient-dense, premium harvests with absolute ecological precision.
+              </p>
+
+              <!-- CTA Buttons -->
+              <div class="ag-actions">
+                <a href="./404.html" class="ag-btn--primary" id="heroServicesBtn">
+                  🍃 Explore Leaf-Tech
+                </a>
+                <a href="./404.html" class="ag-btn--outline" id="heroStoryBtn">
+                  ▶ Our Story
+                </a>
+              </div>
+
+              <!-- Mini stats row -->
+              <div class="ag-mini-stats">
+                <div class="ag-mini-stat">
+                  <span class="ag-mini-stat__num" data-count="250" data-suffix="+">0+</span>
+                  <span class="ag-mini-stat__lbl">Acres Farmed</span>
+                </div>
+                <div class="ag-mini-stat">
+                  <span class="ag-mini-stat__num" data-count="4800" data-suffix="+">0+</span>
+                  <span class="ag-mini-stat__lbl">Happy Clients</span>
+                </div>
+                <div class="ag-mini-stat">
+                  <span class="ag-mini-stat__num" data-count="98" data-suffix="%">0%</span>
+                  <span class="ag-mini-stat__lbl">Satisfaction</span>
+                </div>
+              </div>
+
+            </div><!-- /left col -->
+
+            <!-- ── Right: Visual Column ── -->
+            <div class="col-lg-6 col-md-12">
+              <div class="ag-visual">
+
+                <!-- Main farm image card (Slider) -->
+                <div class="ag-img-card ag-slider">
+                  <div class="ag-slides-container">
+                    <!-- Slide 1: Organic Cultivation -->
+                    <div class="ag-slide active">
+                      <img
+                        src="./images/photo-1464226184884-fa280b87c399.webp"
+                        alt="Lush organic farm fields at golden hour"
+                        loading="eager"
+                        fetchpriority="high"
+                      >
+                      <div class="ag-img-card__bar">
+                        <span class="ag-img-card__bar-text">🌾 Organic Cultivation</span>
+                        <span class="ag-img-card__bar-badge">Est. 2011</span>
+                      </div>
+                    </div>
+                    <!-- Slide 2: Drone Technology -->
+                    <div class="ag-slide">
+                      <img
+                        src="./images/photo-1625246333195-78d9c38ad449.webp"
+                        alt="Smart drone agriculture monitoring"
+                        loading="lazy"
+                      >
+                      <div class="ag-img-card__bar">
+                        <span class="ag-img-card__bar-text">🚁 Drone Monitoring</span>
+                        <span class="ag-img-card__bar-badge">AI Powered</span>
+                      </div>
+                    </div>
+                    <!-- Slide 3: Smart Irrigation -->
+                    <div class="ag-slide">
+                      <img
+                        src="./images/photo-1586771107445-d3ca888129ff.webp"
+                        alt="Automated smart irrigation system"
+                        loading="lazy"
+                      >
+                      <div class="ag-img-card__bar">
+                        <span class="ag-img-card__bar-text">💧 Smart Irrigation</span>
+                        <span class="ag-img-card__bar-badge">Water Saving</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Controls -->
+                  <button class="ag-slider-btn ag-slider-btn--prev" aria-label="Previous Slide">‹</button>
+                  <button class="ag-slider-btn ag-slider-btn--next" aria-label="Next Slide">›</button>
+                  
+                  <!-- Indicators -->
+                  <div class="ag-slider-indicators">
+                    <span class="ag-indicator active" data-slide="0"></span>
+                    <span class="ag-indicator" data-slide="1"></span>
+                    <span class="ag-indicator" data-slide="2"></span>
+                  </div>
+                </div>
+
+
+                <!-- Floating rating card — top left -->
+                <div class="ag-float-card ag-float-card--rating">
+                  <div class="ag-rating-icon">⭐</div>
+                  <div>
+                    <div class="ag-rating-val">4.9 / 5</div>
+                    <div class="ag-rating-stars">★★★★★</div>
+                    <div class="ag-rating-lbl">Farmer Rating</div>
+                  </div>
+                </div>
+
+                <!-- Floating leaf-grade badge — mid right -->
+                <div class="ag-float-card ag-float-card--harvest">
+                  <span class="ag-harvest-icon">🍃</span>
+                  <div class="ag-harvest-val">99.8%</div>
+                  <div class="ag-harvest-lbl">Leaf-Health<br>Index</div>
+                </div>
+
+                <!-- Floating community card — bottom right -->
+                <div class="ag-float-card ag-float-card--community">
+                  <div class="ag-avatars">
+                    <img src="./images/photo-1500648767791-00dcc994a43e.webp" alt="Community member 1" class="ag-avatar">
+                    <img src="./images/photo-1494790108377-be9c29b29330.webp" alt="Community member 2" class="ag-avatar">
+                    <img src="./images/photo-1507003211169-0a1dd7228f2d.webp" alt="Community member 3" class="ag-avatar">
+                    <div class="ag-avatar-plus" aria-hidden="true">+</div>
+                  </div>
+                  <div class="ag-community-info">
+                    <div class="ag-community-count">4,800+</div>
+                    <div class="ag-community-lbl">Happy Farmers &amp; Partners</div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- /right col -->
+
+          </div><!-- /row -->
+        </div><!-- /container -->
+      </div><!-- /inner -->
+
+      <!-- Scroll indicator -->
+      <div class="ag-scroll" aria-hidden="true">
+        <span class="ag-scroll__label">Scroll</span>
+        <div class="ag-scroll__mouse">
+          <div class="ag-scroll__wheel"></div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="ag-stats-strip" role="region" aria-label="Key statistics">
+        <div class="ag-stat reveal">
+          <span class="ag-stat__num" data-count="250" data-suffix="+">0</span>
+          <span class="ag-stat__lbl">Acres of Farm</span>
+        </div>
+        <div class="ag-stat reveal">
+          <span class="ag-stat__num" data-count="15" data-suffix="+">0</span>
+          <span class="ag-stat__lbl">Years Active</span>
+        </div>
+        <div class="ag-stat reveal">
+          <span class="ag-stat__num" data-count="4800" data-suffix="+">0</span>
+          <span class="ag-stat__lbl">Happy Clients</span>
+        </div>
+        <div class="ag-stat reveal">
+          <span class="ag-stat__num" data-count="98" data-suffix="%">0</span>
+          <span class="ag-stat__lbl">Satisfaction Rate</span>
+        </div>
+      </div>
+
+    </section>
+    <!-- ══ END HERO ══ -->
+
+
+    <!-- TEASER SERVICES & ABOUT -->
+    <section id="teaser" style="padding-top: 40px;">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Welcome To AgroVerde</div>
+          <h2 class="section-title">Cultivating Excellence <span>Every Season</span></h2>
+          <p class="section-desc">We bridge traditional farming wisdom and digital agricultural tools to produce cleaner foods and higher yields.</p>
+        </div>
+        <div class="features-grid">
+          <!-- Card 1: Our Story — organic farm field -->
+          <div class="feature-card glass-card reveal" onclick="window.location.href='./about.html'" style="transition-delay:0.1s">
+            <div class="fc-img" role="img" aria-label="Organic farm field" style="background-image:url('./images/photo-1464226184884-fa280b87c399.webp');"></div>
+            <div class="fc-body">
+              <span class="fc-icon">🌱</span>
+              <div class="fc-title">Our Story</div>
+              <p class="fc-text">From a family farm to an organic powerhouse, read how we maintain zero-waste composting and standard soil values.</p>
+              <span class="fc-hover-tag">View Timeline →</span>
+            </div>
+          </div>
+          <!-- Card 2: Expert Services — agricultural drone spraying -->
+          <div class="feature-card glass-card reveal" onclick="window.location.href='./services.html'" style="transition-delay:0.2s">
+            <div class="fc-img" role="img" aria-label="Agricultural drone over crops" style="background-image:url('./images/photo-1625246333195-78d9c38ad449.webp');"></div>
+            <div class="fc-body">
+              <span class="fc-icon">🌾</span>
+              <div class="fc-title">Expert Services</div>
+              <p class="fc-text">Drones, soil chemistry, smart irrigation, cold distribution, and livestock wellness managed under one roof.</p>
+              <span class="fc-hover-tag">Book Service →</span>
+            </div>
+          </div>
+          <!-- Card 3: Technology — smart farm monitoring -->
+          <div class="feature-card glass-card reveal" onclick="window.location.href='./features.html'" style="transition-delay:0.3s">
+            <div class="fc-img" role="img" aria-label="Smart farm technology and monitoring" style="background-image:url('./images/photo-1586771107445-d3ca888129ff.webp');"></div>
+            <div class="fc-body">
+              <span class="fc-icon">🌤️</span>
+              <div class="fc-title">Technology</div>
+              <p class="fc-text">Explore our smart crop monitoring, climate-adapted heritage seed cultivation, and farm metrics dashboards.</p>
+              <span class="fc-hover-tag">Read Features →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════
+         WHY CHOOSE US
+    ══════════════════════════════════════════════ -->
+    <section id="why-us" class="home-why">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Why AgroVerde</div>
+          <h2 class="section-title">Farming <span>Reimagined</span> for the Future</h2>
+          <p class="section-desc">We combine centuries of agricultural wisdom with breakthrough technology to deliver higher yields, healthier soil, and a greener planet.</p>
+        </div>
+        <div class="why-grid">
+
+          <!-- Card 1 -->
+          <div class="why-card reveal" style="transition-delay:0.05s">
+            <div class="why-card-inner"></div>
+            <div class="why-icon-wrap">🌱</div>
+            <h3 class="why-title">100% Organic</h3>
+            <p class="why-text">All crops grown without synthetic pesticides or GMOs. Certified organic produce straight from our fields to your home.</p>
+            <div class="why-bar-wrap">
+              <div class="why-bar"><span data-w="95%"></span></div>
+              <span class="why-bar-pct">95%</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="why-card reveal" style="transition-delay:0.15s">
+            <div class="why-card-inner"></div>
+            <div class="why-icon-wrap">🚁</div>
+            <h3 class="why-title">Drone Monitoring</h3>
+            <p class="why-text">Real-time aerial surveillance of every acre. We detect crop stress, water deficits and pest outbreaks before they spread.</p>
+            <div class="why-bar-wrap">
+              <div class="why-bar"><span data-w="88%"></span></div>
+              <span class="why-bar-pct">88%</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="why-card reveal" style="transition-delay:0.25s">
+            <div class="why-card-inner"></div>
+            <div class="why-icon-wrap">💧</div>
+            <h3 class="why-title">Smart Irrigation</h3>
+            <p class="why-text">AI-driven drip irrigation cuts water usage by up to 60% while boosting root health and nutrient absorption efficiency.</p>
+            <div class="why-bar-wrap">
+              <div class="why-bar"><span data-w="82%"></span></div>
+              <span class="why-bar-pct">82%</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="why-card reveal" style="transition-delay:0.35s">
+            <div class="why-card-inner"></div>
+            <div class="why-icon-wrap">📊</div>
+            <h3 class="why-title">Data Dashboard</h3>
+            <p class="why-text">Live farm metrics — soil pH, temperature, humidity and yield forecasts — accessible from your phone or desktop 24/7.</p>
+            <div class="why-bar-wrap">
+              <div class="why-bar"><span data-w="90%"></span></div>
+              <span class="why-bar-pct">90%</span>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="why-card reveal" style="transition-delay:0.45s">
+            <div class="why-card-inner"></div>
+            <div class="why-icon-wrap">🌍</div>
+            <h3 class="why-title">Zero Waste</h3>
+            <p class="why-text">Our composting system converts 98% of crop waste back into premium soil nutrients, closing the loop on farm waste completely.</p>
+            <div class="why-bar-wrap">
+              <div class="why-bar"><span data-w="98%"></span></div>
+              <span class="why-bar-pct">98%</span>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="why-card reveal" style="transition-delay:0.55s">
+            <div class="why-card-inner"></div>
+            <div class="why-icon-wrap">🤝</div>
+            <h3 class="why-title">Farmer Support</h3>
+            <p class="why-text">Dedicated agronomists provide 24/7 helpline, field visits, seed selection guidance and seasonal crop planning assistance.</p>
+            <div class="why-bar-wrap">
+              <div class="why-bar"><span data-w="93%"></span></div>
+              <span class="why-bar-pct">93%</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         OUR FRESH CROPS
+    ══════════════════════════════════════════════ -->
+    <section id="crops" class="home-crops">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Our Produce</div>
+          <h2 class="section-title">From Our Fields <span>To Your Table</span></h2>
+          <p class="section-desc">Grown with care across 250+ acres of certified organic farmland, our seasonal harvest brings nature's finest to your doorstep.</p>
+        </div>
+        <div class="crops-grid">
+          <div class="crop-card reveal" style="transition-delay:0.05s">
+            <div class="crop-img-wrap">
+              <img src="./images/photo-1574323347407-f5e1ad6d020b.webp" alt="Golden wheat field" loading="lazy">
+              <div class="crop-overlay"><span class="crop-tag">Grain</span></div>
+            </div>
+            <div class="crop-info">
+              <h4 class="crop-name">🌾 Wheat</h4>
+              <p class="crop-desc">Stone-ground heritage wheat, rich in fibre and grown without synthetic fertilisers on our northern acres.</p>
+              <div class="crop-meta"><span>Season: Oct – Mar</span><span class="crop-badge">In Season</span></div>
+            </div>
+          </div>
+          <div class="crop-card reveal" style="transition-delay:0.15s">
+            <div class="crop-img-wrap">
+              <img src="./images/photo-1536657464919-892534f60d6e.webp" alt="Green rice paddy field" loading="lazy">
+              <div class="crop-overlay"><span class="crop-tag">Grain</span></div>
+            </div>
+            <div class="crop-info">
+              <h4 class="crop-name">🍚 Paddy Rice</h4>
+              <p class="crop-desc">Traditional basmati and red rice varieties cultivated in flood-paddy terraces with natural water channels.</p>
+              <div class="crop-meta"><span>Season: Jun – Nov</span><span class="crop-badge coming">Coming Soon</span></div>
+            </div>
+          </div>
+          <div class="crop-card reveal" style="transition-delay:0.25s">
+            <div class="crop-img-wrap">
+              <img src="./images/photo-1416879595882-3373a0480b5b.webp" alt="Fresh vegetables garden" loading="lazy">
+              <div class="crop-overlay"><span class="crop-tag">Vegetables</span></div>
+            </div>
+            <div class="crop-info">
+              <h4 class="crop-name">🥦 Fresh Vegetables</h4>
+              <p class="crop-desc">Broccoli, spinach, tomatoes and peppers — harvested daily and delivered within 24 hours of picking.</p>
+              <div class="crop-meta"><span>Season: Year-round</span><span class="crop-badge">In Season</span></div>
+            </div>
+          </div>
+          <div class="crop-card reveal" style="transition-delay:0.35s">
+            <div class="crop-img-wrap">
+              <img src="./images/photo-1567306226416-28f0efdc88ce.webp" alt="Seasonal fruits orchard" loading="lazy">
+              <div class="crop-overlay"><span class="crop-tag">Fruits</span></div>
+            </div>
+            <div class="crop-info">
+              <h4 class="crop-name">🍎 Seasonal Fruits</h4>
+              <p class="crop-desc">Mangoes, pomegranates, guava and citrus — sun-ripened and packed without preservatives or artificial coatings.</p>
+              <div class="crop-meta"><span>Season: Mar – Jul</span><span class="crop-badge">In Season</span></div>
+            </div>
+          </div>
+          <div class="crop-card reveal" style="transition-delay:0.45s">
+            <div class="crop-img-wrap">
+              <img src="./images/photo-1466637574441-749b8f19452f.webp" alt="Medicinal herbs garden" loading="lazy">
+              <div class="crop-overlay"><span class="crop-tag">Herbs</span></div>
+            </div>
+            <div class="crop-info">
+              <h4 class="crop-name">🌿 Medicinal Herbs</h4>
+              <p class="crop-desc">Tulsi, lemongrass, ashwagandha and turmeric grown in our dedicated wellness herb garden with Ayurvedic care.</p>
+              <div class="crop-meta"><span>Season: Year-round</span><span class="crop-badge">In Season</span></div>
+            </div>
+          </div>
+          <div class="crop-card reveal" style="transition-delay:0.55s">
+            <div class="crop-img-wrap">
+              <img src="./images/photo-1547058881-aa0edd92aab3.webp" alt="Lentils and pulses" loading="lazy">
+              <div class="crop-overlay"><span class="crop-tag">Pulses</span></div>
+            </div>
+            <div class="crop-info">
+              <h4 class="crop-name">🫘 Lentils &amp; Pulses</h4>
+              <p class="crop-desc">Protein-rich toor dal, moong and chickpeas — nitrogen-fixing crops that naturally revitalise our soil ecosystem.</p>
+              <div class="crop-meta"><span>Season: Oct – Feb</span><span class="crop-badge">In Season</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:52px;">
+          <a href="./services.html" class="btn-primary">🌾 View All Produce</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         HOW IT WORKS
+    ══════════════════════════════════════════════ -->
+    <section id="how-it-works" class="home-process">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Our Process</div>
+          <h2 class="section-title">From Seed <span>To Harvest</span></h2>
+          <p class="section-desc">A transparent, technology-driven farming cycle that ensures quality at every stage — from soil preparation to your delivery.</p>
+        </div>
+        <div class="process-track">
+          <div class="process-step reveal" style="transition-delay:0.1s">
+            <div class="ps-num">01</div>
+            <div class="ps-img-wrap">
+              <img src="./images/photo-1574943320219-553eb213f72d.webp" alt="Soil preparation and testing" loading="lazy">
+            </div>
+            <div class="ps-content">
+              <h3 class="ps-title">🌍 Soil Preparation</h3>
+              <p class="ps-text">Deep soil analysis with pH mapping, microbiome testing and compost enrichment before every planting cycle begins.</p>
+            </div>
+          </div>
+          <div class="process-connector reveal" style="transition-delay:0.2s" aria-hidden="true">→</div>
+          <div class="process-step reveal" style="transition-delay:0.3s">
+            <div class="ps-num">02</div>
+            <div class="ps-img-wrap">
+              <img src="./images/photo-1625246333195-78d9c38ad449.webp" alt="Smart drone cultivation" loading="lazy">
+            </div>
+            <div class="ps-content">
+              <h3 class="ps-title">🚁 Smart Cultivation</h3>
+              <p class="ps-text">AI-guided drone seeding, precision irrigation and real-time crop monitoring ensure optimal growth conditions every day.</p>
+            </div>
+          </div>
+          <div class="process-connector reveal" style="transition-delay:0.4s" aria-hidden="true">→</div>
+          <div class="process-step reveal" style="transition-delay:0.5s">
+            <div class="ps-num">03</div>
+            <div class="ps-img-wrap">
+              <img src="./images/photo-1464226184884-fa280b87c399.webp" alt="Harvest and delivery" loading="lazy">
+            </div>
+            <div class="ps-content">
+              <h3 class="ps-title">🚚 Harvest &amp; Delivery</h3>
+              <p class="ps-text">Fresh-picked produce cold-chain distributed within 24 hours of harvest — fully traceable from field to your front door.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         FARM GALLERY
+    ══════════════════════════════════════════════ -->
+    <section id="gallery" class="home-gallery">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Farm Life</div>
+          <h2 class="section-title">A Glimpse <span>Into Our Farm</span></h2>
+          <p class="section-desc">Real moments from our fields, farmers and daily operations — because transparency is the foundation of trust.</p>
+        </div>
+        <div class="gallery-mosaic">
+          <div class="gm-item gm-tall reveal" style="transition-delay:0.05s">
+            <img src="./images/photo-1500382017468-9049fed747ef.webp" alt="Aerial view of AgroVerde farm fields at sunset" loading="lazy">
+            <div class="gm-caption">Aerial View · 250 Acres</div>
+          </div>
+          <div class="gm-col">
+            <div class="gm-item reveal" style="transition-delay:0.15s">
+              <img src="./images/photo-1495107334309-fcf20504a5ab.webp" alt="Farmer working in the field" loading="lazy">
+              <div class="gm-caption">Our Farmers · Hands-on Care</div>
+            </div>
+            <div class="gm-item reveal" style="transition-delay:0.25s">
+              <img src="./images/photo-1586771107445-d3ca888129ff.webp" alt="Smart irrigation system" loading="lazy">
+              <div class="gm-caption">Smart Irrigation · 60% Water Saved</div>
+            </div>
+          </div>
+          <div class="gm-col">
+            <div class="gm-item reveal" style="transition-delay:0.35s">
+              <img src="./images/photo-1574323347407-f5e1ad6d020b.webp" alt="Golden wheat harvest" loading="lazy">
+              <div class="gm-caption">Wheat Harvest · October Season</div>
+            </div>
+            <div class="gm-item reveal" style="transition-delay:0.45s">
+              <img src="./images/photo-1416879595882-3373a0480b5b.webp" alt="Greenhouse fresh vegetables" loading="lazy">
+              <div class="gm-caption">Greenhouse · Year-round Greens</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         BLOG PREVIEW
+    ══════════════════════════════════════════════ -->
+    <section id="blog-preview" class="home-blog">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Farm Insights</div>
+          <h2 class="section-title">Latest From <span>The Fields</span></h2>
+          <p class="section-desc">Expert articles, seasonal guides and agricultural insights written by our team of experienced agronomists and field experts.</p>
+        </div>
+        <div class="hblog-grid">
+          <div class="hblog-card glass-card reveal" style="transition-delay:0.1s">
+            <div class="hblog-img-wrap">
+              <img src="./images/photo-1530595467537-0b5996c41f2d.webp" alt="Rich soil health composting" loading="lazy">
+              <span class="hblog-tag">Soil Health</span>
+            </div>
+            <div class="hblog-body">
+              <div class="hblog-meta">📅 June 2, 2025 &nbsp;·&nbsp; 5 min read</div>
+              <h4 class="hblog-title">The Secret to Mineral-Rich Soil: Our Composting Method</h4>
+              <p class="hblog-excerpt">Learn how our three-stage composting system turns farm waste into premium soil amendment, boosting yield by 35% without any chemicals.</p>
+              <a href="./404.html" class="hblog-link">Read Article →</a>
+            </div>
+          </div>
+          <div class="hblog-card glass-card reveal" style="transition-delay:0.2s">
+            <div class="hblog-img-wrap">
+              <img src="./images/photo-1625246333195-78d9c38ad449.webp" alt="Drone agriculture technology" loading="lazy">
+              <span class="hblog-tag">Technology</span>
+            </div>
+            <div class="hblog-body">
+              <div class="hblog-meta">📅 May 18, 2025 &nbsp;·&nbsp; 7 min read</div>
+              <h4 class="hblog-title">How Drone Surveillance Cut Our Pesticide Costs by 40%</h4>
+              <p class="hblog-excerpt">A deep-dive into our drone monitoring programme — how AI-powered imaging identifies plant stress in real-time before it becomes a crisis.</p>
+              <a href="./404.html" class="hblog-link">Read Article →</a>
+            </div>
+          </div>
+          <div class="hblog-card glass-card reveal" style="transition-delay:0.3s">
+            <div class="hblog-img-wrap">
+              <img src="./images/photo-1466637574441-749b8f19452f.webp" alt="Medicinal herbs farming" loading="lazy">
+              <span class="hblog-tag">Wellness Crops</span>
+            </div>
+            <div class="hblog-body">
+              <div class="hblog-meta">📅 May 5, 2025 &nbsp;·&nbsp; 4 min read</div>
+              <h4 class="hblog-title">Growing Ashwagandha &amp; Tulsi: India's Wellness Harvest</h4>
+              <p class="hblog-excerpt">Our medicinal herb programme — cultivation techniques, harvesting windows and the booming market demand for Ayurvedic crops.</p>
+              <a href="./404.html" class="hblog-link">Read Article →</a>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:52px;">
+          <a href="./404.html" class="btn-outline">📰 View All Articles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section style="padding: 20px 0 40px;">
+      <div class="section-wrapper" style="text-align:center;">
+        <div class="cta-advanced" id="ctaAdvanced" onclick="triggerCta(this)" ontouchstart="triggerCta(this)">
+          <div class="glass-card reveal" style="padding: 24px 20px; border-radius: var(--radius); border: 1px solid var(--glass-border); max-width: 780px; margin: 0 auto;">
+            <h2 class="section-title" style="color: var(--text-dark); margin-bottom: 10px; font-size: 1.8rem;">Ready to <span>Grow Smarter?</span></h2>
+            <p class="section-desc" style="color: var(--text-mid); max-width: 520px; margin: 0 auto 20px; font-size: 0.95rem;">Connect with our agricultural team today. We provide free consultations for local farm owners and seed distributors.</p>
+            <a href="./404.html" class="btn-primary" style="padding: 14px 32px; font-size: 0.95rem;">🌿 Connect With Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">What People Say</div>
+          <h2 class="section-title">Trusted by <span>Farmers &amp; Partners</span></h2>
+          <p class="section-desc">Real voices from the people and communities who farm and partner with us every day.</p>
+        </div>
+        <div class="testi-slider reveal">
+          <div class="testi-track" id="testiTrack">
+             <div class="testi-card glass-card">
+               <div class="testi-leaf-layer" aria-hidden="true">
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+               </div>
+               <div class="testi-quote">"</div>
+               <p class="testi-text">AgroVerde transformed my 40-acre farm into a thriving organic business. Their soil analysis and irrigation guidance made a night-and-day difference in just one season.</p>
+               <div class="testi-stars">★★★★★</div>
+               <div class="testi-author">
+                 <img src="./images/photo-1500648767791-00dcc994a43e.webp" alt="Samuel Oduya" class="ta-avatar">
+                 <div><div class="ta-name">Samuel Oduya</div><div class="ta-role">Wheat Farmer, Karnataka</div></div>
+               </div>
+             </div>
+             <div class="testi-card glass-card">
+               <div class="testi-leaf-layer" aria-hidden="true">
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+               </div>
+               <div class="testi-quote">"</div>
+               <p class="testi-text">The drone monitoring program they set up cut our pesticide costs by 40%. I cannot imagine managing our farm without this level of data and support anymore.</p>
+               <div class="testi-stars">★★★★★</div>
+               <div class="testi-author">
+                 <img src="./images/photo-1494790108377-be9c29b29330.webp" alt="Meera Subramanian" class="ta-avatar">
+                 <div><div class="ta-name">Meera Subramanian</div><div class="ta-role">Rice Cooperative, Tamil Nadu</div></div>
+               </div>
+             </div>
+             <div class="testi-card glass-card">
+               <div class="testi-leaf-layer" aria-hidden="true">
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+               </div>
+               <div class="testi-quote">"</div>
+               <p class="testi-text">Partnering with AgroVerde for distribution meant our produce reached metro markets within 24 hours. Sales tripled and quality complaints dropped to almost zero.</p>
+               <div class="testi-stars">★★★★★</div>
+               <div class="testi-author">
+                 <img src="./images/photo-1507003211169-0a1dd7228f2d.webp" alt="Arjun Patel" class="ta-avatar">
+                 <div><div class="ta-name">Arjun Patel</div><div class="ta-role">Vegetable Grower, Gujarat</div></div>
+               </div>
+             </div>
+             <div class="testi-card glass-card">
+               <div class="testi-leaf-layer" aria-hidden="true">
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+                 <div class="leaf"></div>
+               </div>
+               <div class="testi-quote">"</div>
+               <p class="testi-text">The farmer training workshops opened our eyes to sustainable practices we never considered. Our soil is healthier, our yields better, and our costs lower than ever before.</p>
+               <div class="testi-stars">★★★★★</div>
+               <div class="testi-author">
+                 <img src="./images/photo-1438761681033-6461ffad8d80.webp" alt="Lakshmi Nair" class="ta-avatar">
+                 <div><div class="ta-name">Lakshmi Nair</div><div class="ta-role">Family Farm Owner, Kerala</div></div>
+               </div>
+             </div>
+          </div>
+        </div>
+        <div class="testi-nav">
+          <button class="testi-btn" id="testiPrev" aria-label="Previous Testimonial">‹</button>
+          <button class="testi-btn" id="testiNext" aria-label="Next Testimonial">›</button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="section-wrapper">
+      <div class="footer-grid">
+        <div class="footer-brand" style="text-align: center;">
+          <a href="./index.html" style="text-decoration:none; display:inline-block; margin:0 auto 16px;">
+            <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain; display:block; margin:0 auto;">
+          </a>
+          <p style="text-align: center;">Cultivating a sustainable future through responsible farming, innovative technology, and deep respect for the land and the communities we serve.</p>
+          <div class="footer-social" style="justify-content: center;">
+            <a href="./404.html" class="social-link" title="Facebook">𝑓</a>
+            <a href="./404.html" class="social-link" title="Twitter">𝕏</a>
+            <a href="./404.html" class="social-link" title="Instagram">📷</a>
+            <a href="./404.html" class="social-link" title="YouTube">▶</a>
+            <a href="./404.html" class="social-link" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col" style="text-align: center;">
+          <h4 style="text-align: center;">Quick Links</h4>
+          <ul class="footer-links">
+            <li style="text-align: center;"><a href="./index.html" style="display:block; text-align:center;">Home</a></li>
+            <li style="text-align: center;"><a href="./about.html" style="display:block; text-align:center;">About Us</a></li>
+            <li style="text-align: center;"><a href="./services.html" style="display:block; text-align:center;">Services</a></li>
+            <li style="text-align: center;"><a href="./features.html" style="display:block; text-align:center;">Features</a></li>
+            <li style="text-align: center;"><a href="./blog.html" style="display:block; text-align:center;">Blog</a></li>
+            <li style="text-align: center;"><a href="./contact.html" style="display:block; text-align:center;">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0;">
+            <li style="width: 100%; text-align: center; list-style: none; display: flex; justify-content: center;"><a href="./services.html" style="display: block; text-align: center; width: 100%;">Crop Cultivation</a></li>
+            <li style="width: 100%; text-align: center; list-style: none; display: flex; justify-content: center;"><a href="./services.html" style="display: block; text-align: center; width: 100%;">Livestock Care</a></li>
+            <li style="width: 100%; text-align: center; list-style: none; display: flex; justify-content: center;"><a href="./services.html" style="display: block; text-align: center; width: 100%;">Soil Analysis</a></li>
+            <li style="width: 100%; text-align: center; list-style: none; display: flex; justify-content: center;"><a href="./services.html" style="display: block; text-align: center; width: 100%;">Drone Monitoring</a></li>
+            <li style="width: 100%; text-align: center; list-style: none; display: flex; justify-content: center;"><a href="./services.html" style="display: block; text-align: center; width: 100%;">Distribution</a></li>
+            <li style="width: 100%; text-align: center; list-style: none; display: flex; justify-content: center;"><a href="./services.html" style="display: block; text-align: center; width: 100%;">Farmer Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col" style="text-align: center;">
+          <h4 style="text-align: center;">Newsletter</h4>
+          <div class="newsletter-box" style="text-align: center;">
+            <p style="text-align: center;">Subscribe for farming tips, seasonal updates, and organic living insights delivered monthly.</p>
+               <form action="./404.html" method="get" style="display:flex; justify-content:center; align-items:center; gap:0; flex-wrap:wrap; position:relative;" onsubmit='var v=document.getElementById("homeNewsletterEmail").value.trim(); if(!v){document.getElementById("homeNewsletterEmail").style.borderColor="#ef4444";document.getElementById("homeNewsletterEmail").placeholder="⚠ Email is required";document.getElementById("homeNewsletterEmail").focus();setTimeout(function(){document.getElementById("homeNewsletterEmail").style.borderColor="rgba(255,255,255,0.15)";document.getElementById("homeNewsletterEmail").placeholder="Your email address";},2500);return false;} if(!v.includes("@")){document.getElementById("homeNewsletterEmail").style.borderColor="#ef4444";document.getElementById("homeNewsletterEmail").placeholder="⚠ Please add @";document.getElementById("homeNewsletterEmail").focus();setTimeout(function(){document.getElementById("homeNewsletterEmail").style.borderColor="rgba(255,255,255,0.15)";document.getElementById("homeNewsletterEmail").placeholder="Your email address";},2500);return false;}' novalidate>
+                 <input type="text" id="homeNewsletterEmail" name="email" placeholder="Your email address" aria-label="Newsletter email" required autocomplete="off" style="text-align:center; flex:1; min-width:200px; border-radius:50px 0 0 50px; padding:14px 20px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.1); color:#fff;">
+                 <button type="submit" style="border-radius:0 50px 50px 0; padding:14px 20px; background:var(--gold-dark, #d4a017); color:#fff; border:1px solid rgba(255,255,255,0.15); border-left:none; cursor:pointer; font-size:1rem; font-weight:700;">✉</button>
+               </form>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom" style="text-align: center;">
+        <p style="text-align: center;">© 2026 Stackly. All rights reserved. Made with 🌿 for a greener planet.</p>
+        <div class="footer-bottom-links" style="justify-content: center;">
+          <a href="./404.html">Privacy Policy</a>
+          <a href="./404.html">Terms of Use</a>
+          <a href="./404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./app.js"></script>
+
+  <script>
+  /* ─── Testimonials Slider ─── */
+  (function(){
+    const track = document.getElementById('testiTrack');
+    let idx = 0;
+    const getVis = () => window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+    const slide = (dir) => {
+      if (!track) return;
+      const max = track.children.length - getVis();
+      idx = Math.max(0, Math.min(idx + dir, max));
+      track.style.transform = `translateX(-${idx * (track.children[0].offsetWidth + 30)}px)`;
+    };
+    document.getElementById('testiPrev')?.addEventListener('click', () => slide(-1));
+    document.getElementById('testiNext')?.addEventListener('click', () => slide(1));
+    let auto = setInterval(() => { slide(1); if (idx >= track?.children.length - getVis()) idx = -1; }, 5000);
+    const sec = document.getElementById('testimonials');
+    sec?.addEventListener('mouseenter', () => clearInterval(auto));
+    sec?.addEventListener('mouseleave', () => { auto = setInterval(() => { slide(1); if (idx >= track?.children.length - getVis()) idx = -1; }, 5000); });
+    window.addEventListener('resize', () => slide(0));
+  })();
+
+  /* ─── Animated Counters ─── */
+  (function(){
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const animateNum = (el) => {
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      let start = null;
+      const dur = 2000;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        el.textContent = Math.floor(ease(p) * target).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target.toLocaleString() + suffix;
+      };
+      requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.querySelectorAll('[data-count]').forEach(el => {
+              if (!el.dataset.counted) { el.dataset.counted = '1'; animateNum(el); }
+            });
+          }
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.ag-stat, .ag-mini-stats').forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        el.textContent = Number(el.dataset.count).toLocaleString() + (el.dataset.suffix || '');
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+

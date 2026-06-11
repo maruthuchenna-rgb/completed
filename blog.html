@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Journal – Organic Gardening & Agriculture Blog | Stackly</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Preload AgroVerde Logo -->
+  <link rel="preload" as="image" href="./logo1.webp" type="image/webp">
+</head>
+<body class="page-blog">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;"></div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="./index.html" class="nav-logo">     <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">   </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./services.html">Services</a></li>
+      <li><a href="./features.html">Features</a></li>
+      <li><a href="./blog.html" class="active">Blog</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./login.html" class="nav-btn">Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./index.html">🏠 Home</a>
+    <a href="./about.html">🌱 About Us</a>
+    <a href="./services.html">🌾 Services</a>
+    <a href="./features.html">⭐ Features</a>
+    <a href="./blog.html" class="active">📰 Blog Articles</a>
+    <a href="./contact.html">📞 Contact Us</a>
+    <a href="./login.html" style="color:var(--gold);font-weight:800;margin-top:8px;">🔐 Login</a>
+  </div>
+
+  <!-- BANNER -->
+  <header class="page-banner">
+    <div class="banner-content">
+      <span class="banner-badge">Farm Journal</span>
+      <h1 class="banner-title">From the <span>Field & Lab</span></h1>
+      <p class="banner-desc">Agronomy advice, soil science insights, and updates about local sustainable agricultural methods.</p>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main>
+    <!-- BLOG SEARCH & FILTER -->
+    <section id="blog-section" style="padding-top: 40px; padding-bottom: 100px;">
+      <div class="section-wrapper">
+        
+        <div class="blog-controls reveal">
+          <!-- Filter Tabs -->
+          <ul class="blog-filter-tabs">
+            <li><button class="filter-tab active" data-filter="all">All Articles</button></li>
+            <li><button class="filter-tab" data-filter="organic">Organic</button></li>
+            <li><button class="filter-tab" data-filter="technology">Technology</button></li>
+            <li><button class="filter-tab" data-filter="lifestyle">Lifestyle</button></li>
+          </ul>
+          
+          <!-- Search Bar -->
+          <div class="blog-search-box">
+            <input type="text" id="blogSearch" placeholder="Search articles..." aria-label="Search articles">
+            <button id="searchBtn">🔍</button>
+          </div>
+        </div>
+
+        <!-- BLOG GRID -->
+        <div class="blog-grid" id="blogGrid">
+          
+          <div class="blog-card glass-card reveal" data-category="organic" style="transition-delay:0.1s">
+            <div class="blog-img-wrap">
+              <img src="./images/photo-1416879595882-3373a0480b5b.webp" alt="Hands showing dark fertile soil sprouts" class="blog-img">
+              <span class="blog-tag">Organic</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">🗓 June 2, 2026 &nbsp;|&nbsp; 👤 James Harlow &nbsp;|&nbsp; ⏱ 4 min read</div>
+              <h3 class="blog-title">The Rise of Regenerative Agriculture: Why It Matters Now</h3>
+              <p class="blog-excerpt">How restoring soil biology is reshaping the future of global food systems, preserving ground moisture, and why every farm should transition.</p>
+              <a href="./404.html" class="blog-read">Read Article</a>
+            </div>
+          </div>
+
+          <div class="blog-card glass-card reveal" data-category="technology" style="transition-delay:0.2s">
+            <div class="blog-img-wrap">
+              <img src="./images/photo-1625246333195-78d9c38ad449.webp" alt="Tractor spraying field" class="blog-img">
+              <span class="blog-tag">Technology</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">🗓 May 28, 2026 &nbsp;|&nbsp; 👤 Priya Nair &nbsp;|&nbsp; ⏱ 6 min read</div>
+              <h3 class="blog-title">Drone Technology Is Revolutionizing Pest Detection on Farms</h3>
+              <p class="blog-excerpt">Multispectral mapping drones give cooperatives unprecedented visibility into leaf chlorosis and moisture stress across thousands of acres.</p>
+              <a href="./404.html" class="blog-read">Read Article</a>
+            </div>
+          </div>
+
+          <div class="blog-card glass-card reveal" data-category="lifestyle" style="transition-delay:0.3s">
+            <div class="blog-img-wrap">
+              <img src="./images/photo-1574323347407-f5e1ad6d020b.webp" alt="Fresh organic vegetables on table" class="blog-img">
+              <span class="blog-tag">Lifestyle</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">🗓 May 15, 2026 &nbsp;|&nbsp; 👤 Ravi Kumar &nbsp;|&nbsp; ⏱ 3 min read</div>
+              <h3 class="blog-title">Farm-to-Table: Building Stronger Local Food Communities</h3>
+              <p class="blog-excerpt">The farm-to-table movement is gaining momentum. We explore how small-scale local farms can bypass middlemen to secure direct sales.</p>
+              <a href="./404.html" class="blog-read">Read Article</a>
+            </div>
+          </div>
+
+          <div class="blog-card glass-card reveal" data-category="organic" style="transition-delay:0.1s">
+            <div class="blog-img-wrap">
+              <img src="./images/photo-1464226184884-fa280b87c399.webp" alt="Gardening tools in dirt" class="blog-img">
+              <span class="blog-tag">Organic</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">🗓 May 1, 2026 &nbsp;|&nbsp; 👤 Priya Nair &nbsp;|&nbsp; ⏱ 5 min read</div>
+              <h3 class="blog-title">Soil Microbes: The Unsung Heroes of Organic Yields</h3>
+              <p class="blog-excerpt">Deep dive into soil microbiology. Learn how worm-castings and compost teas double nitrogen uptake without synthetic elements.</p>
+              <a href="./404.html" class="blog-read">Read Article</a>
+            </div>
+          </div>
+
+          <div class="blog-card glass-card reveal" data-category="technology" style="transition-delay:0.2s">
+            <div class="blog-img-wrap">
+              <img src="./images/photo-1500937386664-56d1dfef3854.webp" alt="Tractor harvesting wheat field" class="blog-img">
+              <span class="blog-tag">Technology</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">🗓 April 18, 2026 &nbsp;|&nbsp; 👤 Arjun Patel &nbsp;|&nbsp; ⏱ 7 min read</div>
+              <h3 class="blog-title">How Solar Power is Reducing Energy Overhead on Farms</h3>
+              <p class="blog-excerpt">Discover how cooperative solar grids and smart cold warehouses stabilize harvest storage limits during summer temperature peaks.</p>
+              <a href="./404.html" class="blog-read">Read Article</a>
+            </div>
+          </div>
+
+          <div class="blog-card glass-card reveal" data-category="lifestyle" style="transition-delay:0.3s">
+            <div class="blog-img-wrap">
+              <img src="./images/photo-1595974482597-4b8da8879bc5.webp" alt="Sprouts inside greenhouse" class="blog-img">
+              <span class="blog-tag">Lifestyle</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">🗓 April 5, 2026 &nbsp;|&nbsp; 👤 James Harlow &nbsp;|&nbsp; ⏱ 4 min read</div>
+              <h3 class="blog-title">Preserving Heirloom Seeds for Climate Resiliency</h3>
+              <p class="blog-excerpt">As global rainfall structures shift, storing and cultivating heirloom crop seeds holds the key to food security and seed diversity.</p>
+              <a href="./404.html" class="blog-read">Read Article</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- NO RESULTS FOUND -->
+        <div id="noResults" style="display: none; text-align: center; padding: 40px; color: var(--white);">
+          <span style="font-size: 3rem; display: block; margin-bottom: 16px;">🌾</span>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">No Articles Found</h3>
+          <p style="color: var(--green-pale); opacity: 0.8;">Try searching for another keyword or adjust the active category filter.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDITOR'S PICKS -->
+    <section id="editors-picks" style="padding: 100px 0; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(18,45,28,0.85), rgba(10,24,14,0.92));">
+      <div class="section-wrapper" style="position: relative; z-index: 2;">
+        <div class="section-header reveal" style="text-align: center; margin-bottom: 70px;">
+          <div class="section-badge">Curated Content</div>
+          <h2 class="section-title">Editor's <span>Picks</span></h2>
+          <p class="section-desc">High-signal reads chosen by our agronomy team for this week.</p>
+          <div class="live-badge reveal" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45); padding: 8px 20px; border-radius: 50px; color: #fecaca; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 1.2px; backdrop-filter: blur(10px);">
+            <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.9); animation: editorPulse 1.4s ease-in-out infinite;"></span>
+            LIVE TRENDING
+          </div>
+        </div>
+
+        <style>
+          @keyframes editorPulse {
+            0%,100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.55); opacity: 0.35; }
+          }
+          .editors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; position: relative; z-index: 2; }
+          .editors-card { background: rgba(255,255,255,0.94); border-radius: var(--radius); overflow: hidden; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease; transform-style: preserve-3d; will-change: transform; cursor: pointer; position: relative; }
+          .editors-card::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); opacity: 0; transition: opacity 0.45s ease; background: radial-gradient(circle at 50% 0%, rgba(74,222,128,0.18), transparent 60%); pointer-events: none; z-index: 2; }
+          .editors-card:hover { transform: translateY(-14px) scale(1.02); box-shadow: 0 40px 90px rgba(0,0,0,0.45), 0 0 0 4px rgba(74,222,128,0.25); }
+          .editors-card:hover::before { opacity: 1; }
+          .editors-card__img { width: 100%; height: 210px; object-fit: cover; display: block; transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+          .editors-card:hover .editors-card__img { transform: scale(1.08); }
+          .editors-card__body { padding: 22px 20px 24px; transition: transform 0.35s ease; }
+          .editors-card:hover .editors-card__body { transform: translateY(-4px); }
+          .editors-card__tag { display: inline-block; background: rgba(34,197,94,0.12); color: #16a34a; font-family: 'Outfit',sans-serif; font-weight: 800; font-size: 0.7rem; letter-spacing: 1px; padding: 5px 12px; border-radius: 50px; text-transform: uppercase; margin-bottom: 12px; transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease; }
+          .editors-card:hover .editors-card__tag { background: rgba(34,197,94,0.2); transform: translateY(-2px); }
+          .editors-card__title { font-family: 'Outfit',sans-serif; font-weight: 900; font-size: 1.15rem; color: var(--text-dark); margin-bottom: 8px; line-height: 1.25; transition: color 0.35s ease; }
+          .editors-card:hover .editors-card__title { color: var(--green-main); }
+          .editors-card__excerpt { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; }
+          .editors-card__link { font-family: 'Outfit',sans-serif; font-weight: 800; font-size: 0.85rem; color: #16a34a; text-decoration: none; letter-spacing: 0.3px; transition: transform 0.35s ease, color 0.35s ease; }
+          .editors-card:hover .editors-card__link { transform: translateX(6px); color: var(--gold-dark); }
+          @media (max-width: 960px) { .editors-grid { grid-template-columns: 1fr 1fr; } }
+          @media (max-width: 580px) { .editors-grid { grid-template-columns: 1fr; } }
+        </style>
+
+        <div class="editors-grid">
+          <div class="editors-card reveal" style="transition-delay: 0s;">
+            <img src="./images/photo-1530595467537-0b5996c41f2d.webp" alt="Corn field at golden hour" class="editors-card__img" loading="lazy">
+            <div class="editors-card__body">
+              <span class="editors-card__tag">Soil Science</span>
+              <h3 class="editors-card__title">The Secret Language of Soil Microbiomes</h3>
+              <p class="editors-card__excerpt">A visual journey into how fungi networks communicate across root systems and boost immunity.</p>
+              <a href="./404.html" class="editors-card__link">Read Now →</a>
+            </div>
+          </div>
+          <div class="editors-card reveal" style="transition-delay: 0.1s;">
+            <img src="./images/photo-1471193945509-9ad0617afabf.webp" alt="Drone scanning green field" class="editors-card__img" loading="lazy">
+            <div class="editors-card__body">
+              <span class="editors-card__tag">Technology</span>
+              <h3 class="editors-card__title">Why Every Farm Needs a Digital Twin by 2027</h3>
+              <p class="editors-card__excerpt">How virtual field models cut input costs by 30% and let operators rehearse disaster scenarios safely.</p>
+              <a href="./404.html" class="editors-card__link">Read Now →</a>
+            </div>
+          </div>
+          <div class="editors-card reveal" style="transition-delay: 0.2s;">
+            <img src="./images/photo-1574943320219-553eb213f72d.webp" alt="Close-up of young seedling" class="editors-card__img" loading="lazy">
+            <div class="editors-card__body">
+              <span class="editors-card__tag">Lifestyle</span>
+              <h3 class="editors-card__title">Returning to the Land: A Farmer's Morning Ritual</h3>
+              <p class="editors-card__excerpt">Mindfulness meets agronomy. A photogenic essay on finding flow state before sunrise in the millet paddies.</p>
+              <a href="./404.html" class="editors-card__link">Read Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Falling editor leaves -->
+        <div class="editor-leaf-layer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <style>
+      .editor-leaf-layer, .cal-leaf-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+      .editor-leaf-layer .leaf, .cal-leaf-layer .leaf { position: absolute; top: -60px; width: 26px; height: 26px; background: linear-gradient(135deg, rgba(74,222,128,0.85), rgba(21,128,61,0.9)); border-radius: 0 75% 0 75%; animation: blogLeafFall linear infinite; opacity: 0; box-shadow: inset -2px -2px 4px rgba(0,0,0,0.12); }
+      .editor-leaf-layer .leaf:nth-child(1) { left: 7%; animation-duration: 14s; animation-delay: 0s; }
+      .editor-leaf-layer .leaf:nth-child(2) { left: 21%; animation-duration: 16s; animation-delay: -4s; width: 30px; height: 30px; }
+      .editor-leaf-layer .leaf:nth-child(3) { left: 47%; animation-duration: 13s; animation-delay: -7s; }
+      .editor-leaf-layer .leaf:nth-child(4) { left: 70%; animation-duration: 18s; animation-delay: -2s; width: 24px; height: 24px; }
+      .editor-leaf-layer .leaf:nth-child(5) { left: 88%; animation-duration: 15s; animation-delay: -9s; width: 28px; height: 28px; }
+      .cal-leaf-layer .leaf { background: linear-gradient(135deg, rgba(250,204,21,0.85), rgba(180,83,9,0.9)); }
+      .cal-leaf-layer .leaf:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; }
+      .cal-leaf-layer .leaf:nth-child(2) { left: 28%; animation-duration: 15s; animation-delay: -5s; width: 28px; height: 28px; }
+      .cal-leaf-layer .leaf:nth-child(3) { left: 55%; animation-duration: 17s; animation-delay: -3s; }
+      .cal-leaf-layer .leaf:nth-child(4) { left: 78%; animation-duration: 14s; animation-delay: -7s; width: 30px; height: 30px; }
+      @keyframes blogLeafFall {
+        0% { transform: translateY(-60px) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+        7% { opacity: 0.88; }
+        86% { opacity: 0.82; }
+        100% { transform: translateY(760px) translateX(-55px) rotate(420deg) scale(0.85); opacity: 0; }
+      }
+    </style>
+
+    <!-- SEASONAL HARVEST CALENDAR -->
+    <section id="harvest-calendar" style="padding: 100px 0; position: relative; overflow: hidden;">
+      <div class="section-wrapper" style="position: relative; z-index: 2;">
+        <div class="section-header reveal" style="text-align: center; margin-bottom: 24px;">
+          <div class="section-badge">What's In Season</div>
+          <h2 class="section-title">Harvest <span>Calendar</span></h2>
+          <p class="section-desc">Plan your table and farm visits around our live seasonal picker with real-time status.</p>
+        </div>
+
+        <style>
+          .cal-month-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+          .cal-month { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); color: rgba(255,255,255,0.7); font-family: 'Outfit',sans-serif; font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s ease; }
+          .cal-month.active, .cal-month:hover { background: #22c55e; border-color: #22c55e; color: #fff; box-shadow: 0 8px 28px rgba(34,197,94,0.35); transform: translateY(-4px); }
+          .cal-month.today { border-color: #fbbf24; color: #fbbf24; }
+          .harvest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; z-index: 2; }
+          .harvest-card { background: rgba(255,255,255,0.94); border-radius: var(--radius); padding: 24px 20px; text-align: center; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease, border-color 0.45s ease; transform-style: preserve-3d; will-change: transform; border: 2px solid transparent; position: relative; overflow: hidden; }
+          .harvest-card::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); opacity: 0; transition: opacity 0.45s ease; background: radial-gradient(circle at 50% 0%, rgba(74,222,128,0.15), transparent 60%); pointer-events: none; }
+          .harvest-card::after { content: ''; position: absolute; top: -50%; left: -50%; width: 40%; height: 200%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.1), transparent); transform: skewX(-20deg); transition: left 0.7s ease; pointer-events: none; z-index: 3; }
+          .harvest-card:hover { transform: translateY(-16px) scale(1.04); box-shadow: 0 45px 100px rgba(0,0,0,0.5), 0 0 0 5px rgba(74,222,128,0.28); border-color: rgba(74,222,128,0.65); }
+          .harvest-card:hover::before { opacity: 1; }
+          .harvest-card:hover::after { left: 140%; }
+          .harvest-card__icon { font-size: 2.2rem; margin-bottom: 14px; display: block; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+          .harvest-card:hover .harvest-card__icon { transform: translateY(-12px) rotate(12deg) scale(1.3); }
+          .harvest-card__season { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+          .harvest-card:hover .harvest-card__season { transform: translateY(-4px) scale(1.08); box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
+          .harvest-card__bar { height: 6px; border-radius: 3px; background: rgba(0,0,0,0.08); margin-top: 12px; overflow: hidden; transform: translateY(0); transition: transform 0.45s ease; }
+          .harvest-card:hover .harvest-card__bar { transform: translateY(-4px); }
+          .harvest-card__bar span { display: block; height: 100%; background: linear-gradient(90deg, #22c55e, #4ade80); border-radius: 3px; width: 0; transition: width 1.4s cubic-bezier(0.22,1,0.36,1); position: relative; overflow: hidden; }
+          .harvest-card__bar span::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: translateX(-100%); animation: barShimmer 2s 0.5s linear infinite; }
+          @keyframes barShimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+          .season-next .harvest-card__bar span { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+          .season-later .harvest-card__bar span { background: linear-gradient(90deg, #94a3b8, #cbd5e1); }
+          @media (max-width: 900px) { .harvest-grid { grid-template-columns: 1fr 1fr; } }
+          @media (max-width: 560px) { .harvest-grid { grid-template-columns: 1fr; } }
+        </style>
+
+        <div class="cal-month-bar reveal">
+          <button class="cal-month" data-month="1">Jan</button>
+          <button class="cal-month" data-month="2">Feb</button>
+          <button class="cal-month" data-month="3">Mar</button>
+          <button class="cal-month" data-month="4">Apr</button>
+          <button class="cal-month" data-month="5">May</button>
+          <button class="cal-month" data-month="6">Jun</button>
+          <button class="cal-month today active" data-month="7">Jul</button>
+          <button class="cal-month" data-month="8">Aug</button>
+          <button class="cal-month" data-month="9">Sep</button>
+          <button class="cal-month" data-month="10">Oct</button>
+          <button class="cal-month" data-month="11">Nov</button>
+          <button class="cal-month" data-month="12">Dec</button>
+        </div>
+
+        <div class="harvest-grid">
+          <div class="harvest-card reveal" style="transition-delay:0s;">
+            <span class="harvest-card__icon">🍅</span>
+            <h3 class="harvest-card__title">Tomatoes</h3>
+            <span class="harvest-card__season season-now">In Season Now</span>
+            <div class="harvest-card__bar"><span data-w="82%"></span></div>
+          </div>
+          <div class="harvest-card reveal" style="transition-delay:0.08s;">
+            <span class="harvest-card__icon">🍈</span>
+            <h3 class="harvest-card__title">Muskmelon</h3>
+            <span class="harvest-card__season season-now">In Season Now</span>
+            <div class="harvest-card__bar"><span data-w="91%"></span></div>
+          </div>
+          <div class="harvest-card reveal" style="transition-delay:0.16s;">
+            <span class="harvest-card__icon">🌽</span>
+            <h3 class="harvest-card__title">Sweet Corn</h3>
+            <span class="harvest-card__season season-next">Coming Soon</span>
+            <div class="harvest-card__bar"><span data-w="45%"></span></div>
+          </div>
+          <div class="harvest-card reveal" style="transition-delay:0.24s;">
+            <span class="harvest-card__icon">🍇</span>
+            <h3 class="harvest-card__title">Grapes</h3>
+            <span class="harvest-card__season season-next">Coming Soon</span>
+            <div class="harvest-card__bar"><span data-w="38%"></span></div>
+          </div>
+        </div>
+
+        <!-- Leaf particles layer -->
+        <div class="cal-leaf-layer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+  <footer>
+    <div class="section-wrapper">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" style="text-decoration:none; display:inline-block; margin-bottom:16px;">
+            <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">
+          </a>
+          <p>Cultivating a sustainable future through responsible farming, innovative technology, and deep respect for the land and the communities we serve.</p>
+          <div class="footer-social">
+            <a href="./404.html" class="social-link" title="Facebook">𝑓</a>
+            <a href="./404.html" class="social-link" title="Twitter">𝕏</a>
+            <a href="./404.html" class="social-link" title="Instagram">📷</a>
+            <a href="./404.html" class="social-link" title="YouTube">▶</a>
+            <a href="./404.html" class="social-link" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./features.html">Features</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="./services.html">Crop Cultivation</a></li>
+            <li><a href="./services.html">Livestock Care</a></li>
+            <li><a href="./services.html">Soil Analysis</a></li>
+            <li><a href="./services.html">Drone Monitoring</a></li>
+            <li><a href="./services.html">Distribution</a></li>
+            <li><a href="./services.html">Farmer Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <div class="newsletter-box">
+            <p>Subscribe for farming tips, seasonal updates, and organic living insights delivered monthly.</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" aria-label="Newsletter email">
+              <button>✉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Stackly. All rights reserved. Made with 🌿 for a greener planet.</p>
+        <div class="footer-bottom-links">
+          <a href="./404.html">Privacy Policy</a>
+          <a href="./404.html">Terms of Use</a>
+          <a href="./404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="./app.js"></script>
+  <script>
+    /* ===== SEARCH & CATEGORY FILTER INTERACTIVE SCRIPT ===== */
+    const searchInput = document.getElementById('blogSearch');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const blogCards = document.querySelectorAll('.blog-card');
+    const noResults = document.getElementById('noResults');
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function filterBlog() {
+      let matchCount = 0;
+
+      blogCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const title = card.querySelector('.blog-title').textContent.toLowerCase();
+        const excerpt = card.querySelector('.blog-excerpt').textContent.toLowerCase();
+        
+        const matchesCategory = (activeFilter === 'all' || category === activeFilter);
+        const matchesSearch = (title.includes(searchQuery) || excerpt.includes(searchQuery));
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+          card.classList.add('visible'); // keep entrance reveal visibility
+          matchCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (matchCount === 0) {
+        noResults.style.display = 'block';
+      } else {
+        noResults.style.display = 'none';
+      }
+    }
+
+    // Tab filtering
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.getAttribute('data-filter');
+        filterBlog();
+      });
+    });
+
+    // Search input filtering
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        filterBlog();
+      });
+    }
+
+    const searchBtn = document.getElementById('searchBtn');
+    if (searchBtn) {
+      searchBtn.addEventListener('click', () => {
+        const val = searchInput.value.trim();
+        if (!val) {
+          searchInput.style.boxShadow = '0 0 0 2px #ef4444, 0 8px 24px rgba(239,68,68,0.35)';
+          searchInput.placeholder = 'Please enter a search term';
+          searchInput.focus();
+          setTimeout(() => {
+            searchInput.style.boxShadow = '';
+            searchInput.placeholder = 'Search articles...';
+          }, 2400);
+          return;
+        }
+        searchInput.style.boxShadow = '';
+        searchInput.placeholder = 'Search articles...';
+        searchQuery = val.toLowerCase();
+        filterBlog();
+      });
+    }
+  </script>
+</body>
+</html>
+
+

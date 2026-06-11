@@ -1,0 +1,561 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Farming Features & Technologies | AgroVerde</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Preload AgroVerde Logo -->
+  <link rel="preload" as="image" href="./logo1.webp" type="image/webp">
+  <style>
+    /* Tabs styling */
+    .tab-container {
+      margin-top: 40px;
+    }
+    .tab-content-box {
+      display: none;
+      padding: 40px;
+      margin-top: 24px;
+      animation: fadeIn 0.5s ease both;
+    }
+    .tab-content-box.active {
+      display: block;
+    }
+    .tab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .tab-img {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 768px) {
+      .tab-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-features">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text"><img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;"></div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="./index.html" class="nav-logo">     <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">   </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./services.html">Services</a></li>
+      <li><a href="./features.html" class="active">Features</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+      <li><a href="./login.html" class="nav-btn">Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./index.html">🏠 Home</a>
+    <a href="./about.html">🌱 About Us</a>
+    <a href="./services.html">🌾 Services</a>
+    <a href="./features.html" class="active">⭐ Features</a>
+    <a href="./blog.html">📰 Blog Articles</a>
+    <a href="./contact.html">📞 Contact Us</a>
+    <a href="./login.html" style="color:var(--gold);font-weight:800;margin-top:8px;">🔐 Login</a>
+  </div>
+
+  <!-- BANNER -->
+  <header class="page-banner">
+    <div class="banner-content">
+      <span class="banner-badge">Smart Farming</span>
+      <h1 class="banner-title">Agriculture Done <span>Right</span></h1>
+      <p class="banner-desc">We blend traditional farming values with innovative digital monitoring to produce cleaner foods and high crop densities.</p>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main>
+    <!-- FEATURES GRID -->
+    <section id="features" style="padding-top: 40px;">
+      <div class="section-wrapper">
+        <div class="features-grid">
+          
+          <div class="feature-card glass-card reveal" style="transition-delay:0.1s">
+            <span class="fc-icon">🌿</span>
+            <h3 class="fc-title">100% Organic</h3>
+            <p class="fc-text">Our produce is grown without synthetic pesticides, weed-killers, or GMOs. Certified by leading global organic bodies.</p>
+          </div>
+
+          <div class="feature-card glass-card reveal" style="transition-delay:0.2s">
+            <span class="fc-icon">💧</span>
+            <h3 class="fc-title">Smart Irrigation</h3>
+            <p class="fc-text">AI-driven drip networks release water only when soil metrics require it, saving 60% water while maintaining crop hydration.</p>
+          </div>
+
+          <div class="feature-card glass-card reveal" style="transition-delay:0.3s">
+            <span class="fc-icon">🌤️</span>
+            <h3 class="fc-title">Climate Analytics</h3>
+            <p class="fc-text">Real-time local humidity trackers and predictive weather alerts help us organize planting and harvest windows cleanly.</p>
+          </div>
+
+          <div class="feature-card glass-card reveal" style="transition-delay:0.4s">
+            <span class="fc-icon">🚜</span>
+            <h3 class="fc-title">Modern Machinery</h3>
+            <p class="fc-text">GPS-guided tractors map fields to the centimeter, saving fuel and reducing soil compaction during planting.</p>
+          </div>
+
+          <div class="feature-card glass-card reveal" style="transition-delay:0.5s">
+            <span class="fc-icon">🌱</span>
+            <h3 class="fc-title">Seed Technology</h3>
+            <p class="fc-text">We select non-GMO heritage and hybrid seeds specifically adapted to the rainfall and soil zones of each local cooperative.</p>
+          </div>
+
+          <div class="feature-card glass-card reveal" style="transition-delay:0.6s">
+            <span class="fc-icon">📊</span>
+            <h3 class="fc-title">Farm Analytics</h3>
+            <p class="fc-text">Complete visibility. Farmers get simple dashboard reports on soil moisture, nitrogen levels, and estimated harvest dates.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART COMMAND CENTER -->
+    <section id="cmd-center" style="padding: 100px 0; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(14,38,22,0.88), rgba(7,20,11,0.94));">
+      <div class="section-wrapper" style="position: relative; z-index: 2;">
+        <div class="section-header reveal" style="text-align: center; margin-bottom: 70px;">
+          <div class="section-badge">Real-Time Control</div>
+          <h2 class="section-title">Smart <span>Command Center</span></h2>
+          <p class="section-desc">Monitor everything from soil hydration to machinery telemetry at a glance.</p>
+          <div class="live-clock reveal" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.45); border: 1px solid rgba(74,222,128,0.35); padding: 10px 22px; border-radius: 50px; backdrop-filter: blur(10px); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 1.5px; font-size: 0.85rem;">
+            <span class="clock-dot" style="width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,0.8); animation: clockPulse 1s ease-in-out infinite;"></span>
+            <span id="cmdClock">--:--:--</span>
+          </div>
+        </div>
+        <style>
+          @keyframes clockPulse {
+            0%,100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.4; }
+          }
+          .cmd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; position: relative; z-index: 2; }
+          .cmd-card { background: rgba(255,255,255,0.94); border-radius: var(--radius); padding: 28px 24px; transition: transform 0.3s ease, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
+          .cmd-card:hover { box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+          .cmd-card__icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+          .cmd-card__title { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.1rem; color: var(--text-dark); margin-bottom: 10px; }
+          .cmd-card__desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 18px; }
+          .cmd-card__img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.15); margin-bottom: 18px; }
+          @media (max-width: 760px) { .cmd-grid { grid-template-columns: 1fr; } }
+          .cmd-leaf-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+          .cmd-leaf-layer .leaf { position: absolute; top: -60px; width: 26px; height: 26px; background: linear-gradient(135deg, rgba(74,222,128,0.85), rgba(21,128,61,0.9)); border-radius: 0 75% 0 75%; animation: cmdLeafFall linear infinite; opacity: 0; }
+          .cmd-leaf-layer .leaf:nth-child(1) { left: 10%; animation-duration: 14s; animation-delay: 0s; }
+          .cmd-leaf-layer .leaf:nth-child(2) { left: 28%; animation-duration: 17s; animation-delay: -4s; width: 30px; height: 30px; }
+          .cmd-leaf-layer .leaf:nth-child(3) { left: 52%; animation-duration: 15s; animation-delay: -7s; }
+          .cmd-leaf-layer .leaf:nth-child(4) { left: 75%; animation-duration: 19s; animation-delay: -2s; width: 24px; height: 24px; }
+          @keyframes cmdLeafFall {
+            0% { transform: translateY(-60px) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+            8% { opacity: 0.88; }
+            88% { opacity: 0.82; }
+            100% { transform: translateY(720px) translateX(50px) rotate(460deg) scale(0.9); opacity: 0; }
+          }
+          .radar-sweep { position: absolute; top: 50%; left: 50%; width: 700px; height: 700px; transform: translate(-50%,-50%); border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg, rgba(74,222,128,0.18) 40deg, transparent 80deg); animation: radarSpin 5s linear infinite; opacity: 0.7; pointer-events: none; z-index: 0; }
+          @keyframes radarSpin {
+            from { transform: translate(-50%,-50%) rotate(0deg); }
+            to { transform: translate(-50%,-50%) rotate(360deg); }
+          }
+          .weather-leaf-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+          .weather-leaf-layer .leaf { position: absolute; top: -60px; width: 26px; height: 26px; background: linear-gradient(135deg, rgba(250,204,21,0.88), rgba(180,83,9,0.92)); border-radius: 0 75% 0 75%; animation: weatherLeafFall linear infinite; opacity: 0; }
+          .weather-leaf-layer .leaf:nth-child(1) { left: 9%; animation-duration: 13s; animation-delay: 0s; }
+          .weather-leaf-layer .leaf:nth-child(2) { left: 26%; animation-duration: 16s; animation-delay: -5s; width: 28px; height: 28px; }
+          .weather-leaf-layer .leaf:nth-child(3) { left: 54%; animation-duration: 18s; animation-delay: -3s; }
+          .weather-leaf-layer .leaf:nth-child(4) { left: 77%; animation-duration: 14s; animation-delay: -8s; width: 30px; height: 30px; }
+          @keyframes weatherLeafFall {
+            0% { transform: translateY(-60px) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+            7% { opacity: 0.9; }
+            86% { opacity: 0.8; }
+            100% { transform: translateY(780px) translateX(-45px) rotate(400deg) scale(0.85); opacity: 0; }
+          }
+          .tab-container { margin-top: 40px; }
+          .tab-content-box { display: none; padding: 40px; margin-top: 24px; animation: fadeIn 0.5s ease both; }
+          .tab-content-box.active { display: block; }
+          .tab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+          .tab-img { width: 100%; border-radius: var(--radius-sm); box-shadow: 0 10px 30px var(--shadow); }
+          @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+          @media (max-width: 768px) { .tab-grid { grid-template-columns: 1fr; } }
+        </style>
+        <div class="cmd-grid">
+          <div class="cmd-card reveal" style="transition-delay: 0s;">
+            <img src="./images/photo-1500937386664-56d1dfef3854.webp" alt="Smart control room" class="cmd-card__img" loading="lazy">
+            <span class="cmd-card__icon">🖥️</span>
+            <h3 class="cmd-card__title">Telemetry Dashboard</h3>
+            <p class="cmd-card__desc">Live pressure, voltage, and hydraulic readouts from every connected pump, valve, and sensor node across 250+ acres.</p>
+          </div>
+          <div class="cmd-card reveal" style="transition-delay: 0.12s;">
+            <img src="./images/photo-1530595467537-0b5996c41f2d.webp" alt="Crop analytics" class="cmd-card__img" loading="lazy">
+            <span class="cmd-card__icon">📈</span>
+            <h3 class="cmd-card__title">Predictive Yield Engine</h3>
+            <p class="cmd-card__desc">Our models combine satellite NDVI with local microclimate data to project per-acre yield probabilities with 92% accuracy.</p>
+          </div>
+        </div>
+
+        <!-- Radar sweep overlay -->
+        <div class="radar-sweep" aria-hidden="true"></div>
+        <!-- Leaf particles -->
+        <div class="cmd-leaf-layer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- FIELD WEATHER STATION -->
+    <section id="weather-station" style="padding: 100px 0; position: relative; overflow: hidden;">
+      <div class="section-wrapper" style="position: relative; z-index: 2;">
+        <div class="section-header reveal" style="text-align: center; margin-bottom: 70px;">
+          <div class="section-badge">Live Environment Data</div>
+          <h2 class="section-title">Field <span>Weather Station</span></h2>
+          <p class="section-desc">On-site IoT sensors refresh weather metrics every 90 seconds.</p>
+          <div class="weather-readout reveal" style="margin-top: 20px; display: inline-flex; align-items: stretch; gap: 0; border-radius: 50px; overflow: hidden; border: 1px solid rgba(74,222,128,0.45); box-shadow: 0 8px 36px rgba(0,0,0,0.35); backdrop-filter: blur(12px);">
+            <div style="background: rgba(0,0,0,0.55); padding: 12px 22px; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 1.2px; display: flex; align-items: center; gap: 9px;">
+              <span id="weatherIcon" style="font-size: 1.3rem;">🌤️</span>
+              <span id="weatherTemp">--°C</span>
+            </div>
+            <div style="background: rgba(34,197,94,0.22); padding: 12px 20px; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;">
+              <span>💧</span><span id="weatherHumid">--%</span>
+            </div>
+          </div>
+        </div>
+        <style>
+          .weather-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; position: relative; z-index: 2; }
+          .weather-card { background: rgba(255,255,255,0.94); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
+          .weather-card:hover { box-shadow: 0 28px 70px rgba(0,0,0,0.45); }
+          .weather-card__icon { font-size: 2.6rem; display: block; margin-bottom: 14px; animation: weatherFloat 3.5s ease-in-out infinite; }
+          .weather-card__title { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.1rem; color: var(--text-dark); margin-bottom: 10px; }
+          .weather-card__val { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 2rem; color: #16a34a; line-height: 1; margin-bottom: 8px; }
+          .weather-card__lbl { font-size: 0.82rem; color: var(--text-mid); text-transform: uppercase; letter-spacing: 1px; }
+          .weather-card__img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 10px 26px rgba(0,0,0,0.15); }
+          @keyframes weatherFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+          }
+          @media (max-width: 760px) { .weather-grid { grid-template-columns: 1fr; } }
+        </style>
+        <div class="weather-grid">
+          <div class="weather-card reveal" style="transition-delay: 0s;">
+            <img src="./images/photo-1471193945509-9ad0617afabf.webp" alt="Weather station" class="weather-card__img" loading="lazy">
+            <span class="weather-card__icon">🌡️</span>
+            <h3 class="weather-card__title">Soil Temperature</h3>
+            <div class="weather-card__val" id="soilTemp">--°C</div>
+            <div class="weather-card__lbl">Optimal Range: 22–28°C</div>
+          </div>
+          <div class="weather-card reveal" style="transition-delay: 0.12s;">
+            <img src="./images/photo-1574943320219-553eb213f72d.webp" alt="Rain gauge" class="weather-card__img" loading="lazy">
+            <span class="weather-card__icon">🌧️</span>
+            <h3 class="weather-card__title">Rainfall Index</h3>
+            <div class="weather-card__val" id="rainVal">-- mm</div>
+            <div class="weather-card__lbl">Last 24 Hours</div>
+          </div>
+        </div>
+
+        <!-- Gold leaf particles -->
+        <div class="weather-leaf-layer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TAB EXPLORER -->
+    <section id="explorer" style="padding: 60px 0;">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">Interactive Explorer</div>
+          <h2 class="section-title">See Our <span>Systems in Action</span></h2>
+          <p class="section-desc">Click through the tabs below to explore how we utilize modern agricultural systems to solve age-old farming issues.</p>
+        </div>
+
+        <div class="tab-container reveal">
+          <ul class="blog-filter-tabs" style="justify-content: center;">
+            <li><button class="filter-tab active" data-target="irrigationTab">💧 AI Irrigation</button></li>
+            <li><button class="filter-tab" data-target="soilTab">🌱 Soil Conservation</button></li>
+            <li><button class="filter-tab" data-target="dronesTab">🛸 Aerial Scouting</button></li>
+          </ul>
+
+          <div class="glass-card tab-content-box active" id="irrigationTab">
+            <div class="tab-grid">
+              <div>
+                <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:16px;">AI-Driven Drip Irrigation</h3>
+                <p style="margin-bottom:20px; color:var(--text-mid);">Traditional overhead sprinklers lose up to 50% of water to evaporation. Our sub-surface drip irrigation pipes deliver moisture directly to the roots, powered by solenoid valves that react to real-time ground moisture sensors.</p>
+                <ul class="about-list" style="margin: 0 0 20px;">
+                  <li>60% reduction in water waste</li>
+                  <li>Zero runoff of soil nutrients</li>
+                  <li>Fully automated scheduling</li>
+                </ul>
+              </div>
+              <div>
+                <img src="./images/photo-1586771107445-d3ca888129ff.webp" alt="Drip Irrigation Tube" class="tab-img">
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card tab-content-box" id="soilTab">
+            <div class="tab-grid">
+              <div>
+                <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:16px;">Regenerative Soil Management</h3>
+                <p style="margin-bottom:20px; color:var(--text-mid);">Chemical fertilizers deplete soil biology over time, requiring larger doses each year. We apply bio-char, nitrogen-fixing cover crops, and worm-compost teas to feed the soil microbiome, increasing natural fertility and organic carbon storage.</p>
+                <ul class="about-list" style="margin: 0 0 20px;">
+                  <li>Zero synthetic pesticide runoff</li>
+                  <li>Increases soil water retention by 25%</li>
+                  <li>Captures carbon dioxide from the air</li>
+                </ul>
+              </div>
+              <div>
+                <img src="./images/photo-1464226184884-fa280b87c399.webp" alt="Healthy Soil Sprouts" class="tab-img">
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card tab-content-box" id="dronesTab">
+            <div class="tab-grid">
+              <div>
+                <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:16px;">Multispectral Drone Mapping</h3>
+                <p style="margin-bottom:20px; color:var(--text-mid);">Walking hundreds of acres to check for insects or weed infestations takes days. Our autonomous drones fly pre-mapped flight routes weekly, scanning crops with multispectral cameras. We spot chlorophyll changes and flag pest zones in minutes.</p>
+                <ul class="about-list" style="margin: 0 0 20px;">
+                  <li>Scan 100 acres in 15 minutes</li>
+                  <li>Spots plant stress before visible to eyes</li>
+                  <li>Enables precise local pest treatment</li>
+                </ul>
+              </div>
+              <div>
+                <img src="./images/photo-1625246333195-78d9c38ad449.webp" alt="Drone Flying Over Farm" class="tab-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA COMPARISON TABLE -->
+    <section id="comparison" style="padding: 60px 0 100px;">
+      <div class="section-wrapper">
+        <div class="section-header reveal">
+          <div class="section-badge">How We Compare</div>
+          <h2 class="section-title">AgroVerde vs <span>Traditional Methods</span></h2>
+          <p class="section-desc">See the resource metrics and structural advantages of our farming techniques compared to chemical-intensive methods.</p>
+        </div>
+
+        <div class="comparison-table-wrap reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Farming Dimension</th>
+                <th>Traditional Farming</th>
+                <th>AgroVerde Smart Farming</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Water Management</td>
+                <td>Flood & sprinkler (High evaporation loss)</td>
+                <td><span class="badge-check">✓</span> Sub-surface drip (60% water saved)</td>
+              </tr>
+              <tr>
+                <td>Pest Control</td>
+                <td>Synthetic chemical sprays (Broad toxic impact)</td>
+                <td><span class="badge-check">✓</span> Neem extracts & bio-pest decoctions</td>
+              </tr>
+              <tr>
+                <td>Soil Health</td>
+                <td>Depleted over time by chemical salts</td>
+                <td><span class="badge-check">✓</span> Bio-compost & cover crops (Increasing carbon)</td>
+              </tr>
+              <tr>
+                <td>Yield Reliability</td>
+                <td>Highly vulnerable to sudden weather spikes</td>
+                <td><span class="badge-check">✓</span> Climate models & moisture alert scheduling</td>
+              </tr>
+              <tr>
+                <td>Crop Traceability</td>
+                <td>Bulk mixed at silos (Origin untraceable)</td>
+                <td><span class="badge-check">✓</span> Coordinates linked directly to retail codes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="section-wrapper">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" style="text-decoration:none; display:inline-block; margin-bottom:16px;">
+            <img src="./logo1.webp" alt="Logo" style="height:44px; width:auto; object-fit:contain;">
+          </a>
+          <p>Cultivating a sustainable future through responsible farming, innovative technology, and deep respect for the land and the communities we serve.</p>
+          <div class="footer-social">
+            <a href="./404.html" class="social-link" title="Facebook">𝑓</a>
+            <a href="./404.html" class="social-link" title="Twitter">𝕏</a>
+            <a href="./404.html" class="social-link" title="Instagram">📷</a>
+            <a href="./404.html" class="social-link" title="YouTube">▶</a>
+            <a href="./404.html" class="social-link" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./features.html">Features</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="./services.html">Crop Cultivation</a></li>
+            <li><a href="./services.html">Livestock Care</a></li>
+            <li><a href="./services.html">Soil Analysis</a></li>
+            <li><a href="./services.html">Drone Monitoring</a></li>
+            <li><a href="./services.html">Distribution</a></li>
+            <li><a href="./services.html">Farmer Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <div class="newsletter-box">
+            <p>Subscribe for farming tips, seasonal updates, and organic living insights delivered monthly.</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" aria-label="Newsletter email">
+              <button>✉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Stackly. All rights reserved. Made with 🌿 for a greener planet.</p>
+        <div class="footer-bottom-links">
+          <a href="./404.html">Privacy Policy</a>
+          <a href="./404.html">Terms of Use</a>
+          <a href="./404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="./app.js"></script>
+  <script>
+    /* ===== TAB CONTROL INTERACTIVITY ===== */
+    const tabs = document.querySelectorAll('.filter-tab');
+    const contentBoxes = document.querySelectorAll('.tab-content-box');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Toggle tabs active class
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Toggle contents active class
+        const targetId = tab.getAttribute('data-target');
+        contentBoxes.forEach(box => {
+          box.classList.remove('active');
+          if (box.id === targetId) {
+            box.classList.add('active');
+          }
+        });
+      });
+    });
+
+    /* ===== FEATURES PAGE: REAL-TIME COMMAND CLOCK ===== */
+    (function() {
+      var clockEl = document.getElementById('cmdClock');
+      if (!clockEl) return;
+      var tick = function() {
+        var now = new Date();
+        var pad = function(n) { return n < 10 ? '0' + n : n; };
+        clockEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* ===== FEATURES PAGE: WEATHER SIMULATION ===== */
+    (function() {
+      var soilTempEl = document.getElementById('soilTemp');
+      var rainValEl = document.getElementById('rainVal');
+      var weatherTempEl = document.getElementById('weatherTemp');
+      var weatherHumidEl = document.getElementById('weatherHumid');
+      var weatherIconEl = document.getElementById('weatherIcon');
+
+      var soilBase = 24.5;
+      var rainBase = 3.2;
+      var airBase = 31;
+      var humidBase = 64;
+
+      function jitter(base, range) {
+        return (base + (Math.random() - 0.5) * range).toFixed(1);
+      }
+
+      function updateWeather() {
+        if (soilTempEl) soilTempEl.textContent = jitter(soilBase, 3.5) + '°C';
+        if (rainValEl) rainValEl.textContent = jitter(rainBase, 4.5) + ' mm';
+        if (weatherTempEl) weatherTempEl.textContent = jitter(airBase, 4.5) + '°C';
+        if (weatherHumidEl) weatherHumidEl.textContent = Math.round(Number(jitter(humidBase, 12))) + '%';
+
+        var icons = ['🌤️','⛅','🌦️','🌧️','🌩️','☀️'];
+        if (weatherIconEl) weatherIconEl.textContent = icons[Math.floor(Math.random() * icons.length)];
+      }
+
+      updateWeather();
+      setInterval(updateWeather, 90000);
+    })();
+
+    /* ===== FEATURES PAGE: LEAF PARTICLE GENERATORS ===== */
+    (function() {
+      function spawnLeaves(selector, count, colorStart, colorEnd, sizeRange, durationRange) {
+        var layer = document.querySelector(selector);
+        if (!layer) return;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < count; i++) {
+          var leaf = document.createElement('span');
+          leaf.className = 'leaf';
+          leaf.style.left = (Math.random() * 100) + '%';
+          leaf.style.animationDuration = (durationRange[0] + Math.random() * (durationRange[1] - durationRange[0])) + 's';
+          leaf.style.animationDelay = (-Math.random() * 20) + 's';
+          leaf.style.opacity = (0.3 + Math.random() * 0.55).toString();
+          leaf.style.transform = 'scale(' + (sizeRange[0] + Math.random() * (sizeRange[1] - sizeRange[0])) + ')';
+          leaf.style.background = 'linear-gradient(135deg, ' + colorStart + ' 0%, ' + colorEnd + ' 100%)';
+          frag.appendChild(leaf);
+        }
+        layer.appendChild(frag);
+      }
+
+      spawnLeaves('.cmd-leaf-layer', 20, 'rgba(74,222,128,0.85)', 'rgba(21,128,61,0.9)', [0.6, 1.1], [12, 20]);
+      spawnLeaves('.weather-leaf-layer', 18, 'rgba(250,204,21,0.88)', 'rgba(180,83,9,0.92)', [0.6, 1.0], [11, 19]);
+    })();
+  </script>
+</body>
+</html>
+
+

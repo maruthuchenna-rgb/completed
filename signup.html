@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up – Register for Farmer & Buyer Dashboards | Stackly</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Preload AgroVerde Logo -->
+  <link rel="preload" as="image" href="./logo1.webp" type="image/webp">
+  <style>
+    body {
+      background: 
+        linear-gradient(135deg, rgba(26, 74, 31, 0.8) 0%, rgba(20, 31, 22, 0.85) 100%),
+        url('./images/photo-1471193945509-9ad0617afabf.webp') center/cover no-repeat fixed;
+    }
+  </style>
+</head>
+<body class="page-signup">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text">
+     <img src="./logo1.webp" alt=" Logo" style="height: 60px; width:auto;">
+    </div>
+  </div>
+
+  <!-- BG PARTICLES -->
+  <div id="particles"></div>
+
+  <div class="auth-wrapper">
+    <div class="auth-card glass-card reveal">
+      <div class="auth-header">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <a href="./index.html" style="text-decoration:none; display:inline-flex; align-items:center; gap:10px;">
+           
+            <img src="logo1.webp" alt="" style="height: 44px; width: auto;">
+          
+          </a>
+          <a href="./index.html" style="margin-left:auto; text-decoration:none; font-family:'Nunito',sans-serif; font-size:0.85rem; font-weight:800; color:#374151; background:#f1f5f9; padding:8px 14px; border-radius:10px;">← Home</a>
+        </div>
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-subtitle">Join AgroVerde to manage crops or order wholesale produce</p>
+      </div>
+
+      <form id="signupForm">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label style="margin-bottom: 8px;">Choose Your Role</label>
+        </div>
+        <div class="role-select-group">
+          <div class="role-card active" data-role="farmer" id="roleFarmer">
+            <span class="role-card-icon">👨‍🌾</span>
+            <span class="role-card-label">Cooperative Farmer</span>
+          </div>
+          <div class="role-card" data-role="buyer" id="roleBuyer">
+            <span class="role-card-icon">🛒</span>
+            <span class="role-card-label">Wholesale Buyer</span>
+          </div>
+        </div>
+
+        <input type="hidden" id="selectedRole" value="farmer">
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="form-submit" id="authSubmitBtn">
+          <span>Sign Up</span> 🌿
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="./login.html">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+  <script>
+    // Role selection toggle
+    const farmerCard = document.getElementById('roleFarmer');
+    const buyerCard = document.getElementById('roleBuyer');
+    const roleInput = document.getElementById('selectedRole');
+
+    farmerCard.addEventListener('click', () => {
+      farmerCard.classList.add('active');
+      buyerCard.classList.remove('active');
+      roleInput.value = 'farmer';
+    });
+
+    buyerCard.addEventListener('click', () => {
+      buyerCard.classList.add('active');
+      farmerCard.classList.remove('active');
+      roleInput.value = 'buyer';
+    });
+
+    // Form signup submit
+    const signupForm = document.getElementById('signupForm');
+    const submitBtn = document.getElementById('authSubmitBtn');
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const pwd = document.getElementById('password').value;
+      const confirmPwd = document.getElementById('confirmPassword').value;
+
+      if (pwd !== confirmPwd) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      submitBtn.innerHTML = '⚡ Registering Account...';
+      
+      setTimeout(() => {
+        submitBtn.innerHTML = '✅ Registered Successfully!';
+        submitBtn.style.background = 'linear-gradient(135deg, #27ae60, #1e8449)';
+        
+        setTimeout(() => {
+          // Redirect to login page
+          window.location.href = './login.html';
+        }, 1500);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
+
+
